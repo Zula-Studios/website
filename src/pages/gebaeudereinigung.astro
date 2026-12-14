@@ -1,4 +1,6 @@
 ---
+import GtmHead from '../components/tracking/GtmHead.astro';
+import GtmBody from '../components/tracking/GtmBody.astro';
 /**
  * Landingpage: Webseiten für Gebäudereinigungsfirmen
  * URL: /gebaeudereinigung
@@ -101,6 +103,7 @@ const navLinks = [
 <html lang="de" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <GtmHead />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -169,6 +172,7 @@ const navLinks = [
   </head>
 
   <body>
+    <GtmBody />
 
     <!-- ══════════════════════════════════════════════════════════
          1. NAVIGATION

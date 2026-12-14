@@ -1,4 +1,6 @@
 ---
+import GtmHead from '../components/tracking/GtmHead.astro';
+import GtmBody from '../components/tracking/GtmBody.astro';
 import SEO from '@/components/SEO.astro';
 import Icon from '@/components/Icon.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
@@ -128,6 +130,7 @@ const seoDescription = `Website für Kfz-Sachverständige ab ${preisWert} €/Mo
 <html lang="de" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <GtmHead />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -176,6 +179,7 @@ const seoDescription = `Website für Kfz-Sachverständige ab ${preisWert} €/Mo
   </head>
 
   <body>
+    <GtmBody />
     <header class="sticky top-0 z-50 border-b border-[#EBEBEF] bg-white">
       <div class="container flex h-[60px] items-center justify-between">
         <a href="/" class="inline-flex items-center" aria-label={`${SITE.name} – Startseite`}>
