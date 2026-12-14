@@ -1,4 +1,6 @@
 ---
+import GtmHead from '../components/tracking/GtmHead.astro';
+import GtmBody from '../components/tracking/GtmBody.astro';
 import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -25,6 +27,7 @@ const { darkHero = false, ...props } = Astro.props;
 <html lang="de" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <GtmHead />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -373,6 +376,7 @@ const { darkHero = false, ...props } = Astro.props;
     </style>
   </head>
   <body data-hero={darkHero ? 'dark' : 'light'}>
+    <GtmBody />
     <div id="scroll-progress"></div>
     <Header />
     <main id="main-content">
