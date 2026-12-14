@@ -216,6 +216,7 @@ const trust = [
 </style>
 
 <script>
+  import { leadSubmitted } from '@/lib/tracking';
   const STORAGE_KEY = 'zula-projekt-form';
   const form = document.getElementById('project-form') as HTMLFormElement | null;
 
@@ -324,8 +325,7 @@ const trust = [
 
       if (res.ok && json.ok) {
         try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
-        const params = new URLSearchParams({ name: data['name'] ?? '', email: data['email'] ?? '' });
-        window.location.href = `/danke?${params.toString()}`;
+        leadSubmitted('projekt-starten', { name: data['name'], email: data['email'] });
       } else {
         throw new Error(json.error ?? 'Unbekannter Fehler');
       }

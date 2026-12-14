@@ -1121,6 +1121,7 @@ const navLinks = [
 </style>
 
 <script>
+  import { leadSubmitted } from '@/lib/tracking';
   // ── Sticky Mobile-CTA: erst nach dem Hero einblenden, beim Formular ausblenden ──
   const mobileCta = document.getElementById('mobile-cta');
   const heroSection = document.querySelector('main section');
@@ -1200,8 +1201,7 @@ const navLinks = [
         // Meta Pixel Lead-Event (nur wenn Pixel aktiv + Einwilligung erteilt)
         // @ts-expect-error fbq wird ggf. extern geladen
         if (typeof fbq !== 'undefined') fbq('track', 'Lead');
-        const params = new URLSearchParams({ name: data['name'] ?? '', email: data['email'] ?? '' });
-        window.location.href = `/danke?${params.toString()}`;
+        leadSubmitted('gebaeudereinigung', { name: data['name'], email: data['email'] });
       } else {
         throw new Error(json.error ?? 'Unbekannter Fehler');
       }

@@ -574,6 +574,7 @@ const seoDescription = `Website für Kfz-Sachverständige ab ${preisWert} €/Mo
 </style>
 
 <script>
+  import { leadSubmitted } from '@/lib/tracking';
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
   const submit = document.getElementById('lead-submit') as HTMLButtonElement | null;
   const error = document.getElementById('lead-error');
@@ -619,8 +620,7 @@ const seoDescription = `Website für Kfz-Sachverständige ab ${preisWert} €/Mo
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(result.error ?? 'Unbekannter Fehler');
-      const params = new URLSearchParams({ name: data.name ?? '', email: data.email ?? '' });
-      window.location.href = `/danke?${params.toString()}`;
+      leadSubmitted('kfz-gutachter', { name: data.name, email: data.email });
     } catch (cause) {
       submit?.classList.remove('is-loading');
       submit?.removeAttribute('aria-busy');
