@@ -82,7 +82,9 @@ const organizationSchema = {
   knowsAbout: [
     'Shopify', 'Shopify Plus', 'Shopify Migration', 'E-Commerce', 'Liquid',
     'Astro.js', 'Next.js', 'Laravel', 'Headless Commerce', 'Technisches SEO',
-    'Landingpages', 'KI-Chatbots', 'KI-Integration',
+    'Landingpages', 'KI-Chatbots', 'KI-Integration', 'KI-Beratung',
+    'KI-Einführung im Unternehmen', 'Prozessautomatisierung', 'EU AI Act',
+    'Generative Engine Optimization',
   ],
   areaServed: [
     { '@type': 'City', name: 'Hamburg' },
@@ -96,6 +98,15 @@ const organizationSchema = {
   },
   email: SITE.email,
   telephone: SITE.phone,
+  founder: { '@type': 'Person', name: 'Serdar Sahbazoglu', url: `${SITE.url}/ueber-uns` },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: SITE.email,
+    telephone: SITE.phone,
+    availableLanguage: ['German', 'English'],
+    areaServed: 'DE',
+  },
   foundingDate: SITE.founded,
   address: {
     '@type': 'PostalAddress',

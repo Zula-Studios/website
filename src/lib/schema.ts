@@ -12,6 +12,7 @@ export function localBusinessSchema(overrides: Record<string, unknown> = {}) {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${SITE.url}/#localservice`,
+    parentOrganization: { '@id': `${SITE.url}/#organization` },
     name: SITE.name,
     alternateName: 'Zula Studios Hamburg',
     description: SITE.description,
@@ -53,6 +54,7 @@ export function serviceSchema(opts: {
     url: opts.url,
     provider: {
       '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
       address: {
@@ -63,6 +65,11 @@ export function serviceSchema(opts: {
     },
     serviceType: opts.serviceType,
     areaServed: areaServedHH,
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: 'Kostenloses Erstgespräch',
+      target: `${SITE.url}/projekt-starten`,
+    },
   };
 }
 

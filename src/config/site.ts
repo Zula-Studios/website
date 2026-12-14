@@ -5,7 +5,7 @@ export const SITE = {
   // ≤ 60 chars total when used in default title: "Zula Studios – {tagline}"
   tagline: 'Shopify Agentur Hamburg',
   description:
-    'Shopify Agentur in Hamburg: Shops, Migrationen, Astro-Websites und Laravel-Entwicklung. 10+ Projekte. Kostenloses Erstgespräch für Unternehmen in HH & DE.',
+    'Shopify- und KI-Agentur in Hamburg: Shops, Migrationen, Websites, individuelle Entwicklung und KI-Einführung für Unternehmen. Kostenloses Erstgespräch.',
   url: 'https://zulastudios.com',
   email: 'hello@zulastudios.com',
   phone: '+49 (0) 176 34 44 74 85',
@@ -34,10 +34,15 @@ export const SITE = {
   calcomOrigin: 'https://cal.eu',
   logo: '/images/logo.png',
   ogImage: '/images/og-default.jpg',
-  founded: '2020',
+  founded: '2025',
+  // Seit wann der Gründer professionell entwickelt (Studienabschluss)
+  developingSince: '2014',
   locale: 'de_DE',
   lang: 'de',
 };
+
+/** Jahre Entwicklungserfahrung — rechnet sich jedes Jahr automatisch hoch */
+export const YEARS_EXPERIENCE = new Date().getFullYear() - Number(SITE.developingSince);
 
 export const NAV_LINKS = [
   { label: 'Referenzen', href: '/referenzen' },

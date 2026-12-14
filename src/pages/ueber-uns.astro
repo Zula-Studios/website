@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SITE } from '@/config/site';
+import { SITE, YEARS_EXPERIENCE } from '@/config/site';
 import IsoIcon from '@/components/IsoIcon.astro';
 import { iso } from '@/data/visuals';
 import SectionLabel from '@/components/SectionLabel.astro';
 import DarkHero from '@/components/DarkHero.astro';
 import { localBusinessSchema } from '@/lib/schema';
+import { PROJEKT_ANZAHL, KUNDEN_ANZAHL } from '@/data/projekte';
 
 const aboutPageSchema = {
   '@context': 'https://schema.org',
@@ -25,7 +26,8 @@ const founderSchema = {
   image: new URL('/images/team/serdar-sahbazoglu.png', SITE.url).toString(),
   worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   url: `${SITE.url}/ueber-uns`,
-  knowsAbout: ['Shopify', 'E-Commerce', 'Web Development'],
+  description: `Softwareentwickler seit ${SITE.developingSince}, Gründer von ${SITE.name} (${SITE.founded}).`,
+  knowsAbout: ['Shopify', 'E-Commerce', 'Web Development', 'Laravel', 'Astro.js', 'KI-Integration'],
 };
 
 const schema = [aboutPageSchema, founderSchema, localBusinessSchema()];
@@ -34,7 +36,7 @@ const team = [
   {
     name: 'Serdar Sahbazoglu',
     role: 'Gründer & Lead Developer',
-    bio: 'Shopify-Experte seit 2018. Spezialisiert auf Custom Apps und komplexe Migrationen.',
+    bio: `Entwickelt seit ${SITE.developingSince} professionell Software, Shopify-Experte seit 2018 und ${SITE.founded} Gründer von Zula Studios. Spezialisiert auf Custom Apps, komplexe Migrationen und KI-Integration.`,
     initials: 'SS',
     photo: '/images/team/serdar-sahbazoglu.png',
   },
@@ -55,16 +57,16 @@ const values = [
 ];
 
 const stats = [
-  { value: '10+', label: 'Abgeschlossene Projekte', valueClass: 'text-[#00C45C]', accent: 'blue' },
-  { value: '10+', label: 'Jahre Team-Erfahrung', valueClass: 'text-[#00C45C]', accent: 'violet' },
-  { value: '20+', label: 'Zufriedene Kunden', valueClass: 'text-emerald-600', accent: 'emerald' },
-  { value: '98%', label: 'Kundenzufriedenheit', valueClass: 'text-[#00C45C]', accent: 'amber' },
+  { value: String(PROJEKT_ANZAHL), label: 'Abgeschlossene Projekte', valueClass: 'text-[#00C45C]', accent: 'blue' },
+  { value: String(YEARS_EXPERIENCE), label: 'Jahre Entwicklungserfahrung', valueClass: 'text-[#00C45C]', accent: 'violet' },
+  { value: String(KUNDEN_ANZAHL), label: 'Kunden mit Referenzprojekt', valueClass: 'text-emerald-600', accent: 'emerald' },
+  { value: SITE.founded, label: 'Gegründet in Hamburg', valueClass: 'text-[#00C45C]', accent: 'amber' },
 ];
 ---
 
 <BaseLayout
   title="Über uns – Shopify-Experten aus Hamburg"
-  description="Zula Studios: Shopify-Agentur in Hamburg seit 2020, Team mit 10+ Jahren Erfahrung. Werte und Projekte für E-Commerce, Web und Branchenlösungen."
+  description={`Zula Studios: Shopify- und KI-Agentur aus Hamburg, gegründet ${SITE.founded}, mit ${YEARS_EXPERIENCE} Jahren Entwicklungserfahrung. Team, Werte und Arbeitsweise.`}
   schema={schema}
   darkHero={false}
   breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Über uns', url: '/ueber-uns' }]}
@@ -91,7 +93,7 @@ const stats = [
           </h2>
           <div class="space-y-4 text-[#62626E] leading-relaxed text-sm lg:text-[15px]">
             <p>Zu viele gute Produkte scheitern an schlechten Online-Shops. Händler kämpften mit langsamen WooCommerce-Installationen, unintuitivem Design und Dienstleistern, die mehr versprachen als sie lieferten.</p>
-            <p>Wir gründeten Zula Studios in Hamburg mit einem klaren Versprechen: Transparente Entwicklung, messbare Ergebnisse und ein Partner, der unternehmerisch mitdenkt.</p>
+            <p>{SITE.founded} gründete Serdar Sahbazoglu nach über zehn Jahren als Entwickler Zula Studios in Hamburg — mit einem klaren Versprechen: Transparente Entwicklung, messbare Ergebnisse und ein Partner, der unternehmerisch mitdenkt.</p>
             <p>
               Heute begleiten wir Marken und Mittelständler — von Shopify-Shops und Migrationen über Branchen-Websites für
               KFZ, Gebäudereinigung und Beauty B2B bis zu performanten Astro-Landingpages. Einen Einblick in abgeschlossene

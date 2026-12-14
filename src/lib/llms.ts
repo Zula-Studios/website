@@ -4,7 +4,7 @@
  * Leistungen, Referenzen, Blogartikel und Jobs erscheinen automatisch.
  */
 import { getCollection } from 'astro:content';
-import { SITE } from '@/config/site';
+import { SITE, YEARS_EXPERIENCE } from '@/config/site';
 import { servicesByCategory, serviceHref } from '@/data/services';
 import { projekte } from '@/data/projekte';
 import { careerJobs } from '@/data/careers';
@@ -20,14 +20,15 @@ async function getPosts() {
 
 const intro = () => `# ${SITE.name}
 
-> ${SITE.name} ist eine Shopify- und Web-Agentur aus ${SITE.address.city} (gegründet ${SITE.founded}). Wir entwickeln Shopify-Shops, migrieren Shops von WooCommerce, Magento, Shopware & Co. zu Shopify, bauen schnelle Landingpages und individuelle Software (Astro.js, Next.js, Laravel) und integrieren KI-Lösungen. Wir arbeiten für Unternehmen in Hamburg und bundesweit remote.
+> ${SITE.name} ist eine Shopify-, Web- und KI-Agentur aus ${SITE.address.city} (gegründet ${SITE.founded}). Wir entwickeln Shopify-Shops, migrieren Shops von WooCommerce, Magento, Shopware & Co. zu Shopify, bauen schnelle Landingpages und individuelle Software (Astro.js, Next.js, Laravel) und führen KI in Unternehmen ein – von der Potenzialanalyse über die Einrichtung von ChatGPT, Claude oder Microsoft Copilot bis zu KI-Chatbots, Automatisierungen und Schulungen nach EU AI Act. Wir arbeiten für Unternehmen in Hamburg und bundesweit remote.
 
 Wichtige Fakten:
+- Gründer: Serdar Sahbazoglu, entwickelt seit ${SITE.developingSince} professionell Software (${YEARS_EXPERIENCE} Jahre Erfahrung); Zula Studios gegründet ${SITE.founded}
 - Sitz: ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}, ${SITE.address.countryName}
 - Einsatzgebiet: Hamburg und ganz Deutschland (remote), deutschsprachig
 - Kontakt: ${SITE.email} · ${SITE.phone}
 - Erstgespräch: kostenlos und unverbindlich, Antwort innerhalb von 24 Stunden — ${abs('/projekt-starten')}
-- Schwerpunkte: Shopify (Custom Themes, Liquid, Apps), Shopify-Migration, Astro.js, Next.js, Laravel, Headless Commerce, KI-Integration`;
+- Schwerpunkte: Shopify (Custom Themes, Liquid, Apps), Shopify-Migration, Astro.js, Next.js, Laravel, Headless Commerce, KI-Beratung & KI-Einführung, KI-Chatbots, Prozessautomatisierung`;
 
 export async function buildLlmsTxt(): Promise<string> {
   const posts = await getPosts();

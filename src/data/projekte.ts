@@ -3,6 +3,8 @@ export type ServiceType = 'migration' | 'shop' | 'entwicklung' | 'website';
 export interface Projekt {
   slug: string;
   client: string;
+  /** Kunde, falls abweichend von `client` (mehrere Projekte für denselben Kunden zählen als ein Kunde) */
+  kunde?: string;
   clientKurz: string;
   industry: string;
   service: string;
@@ -401,6 +403,7 @@ export const projekte: Projekt[] = [
   {
     slug: 'unfallpaten-crm-laravel',
     client: 'Unfallpaten CRM',
+    kunde: 'Unfallpaten',
     clientKurz: 'UC',
     industry: 'Unfall & Schadenabwicklung',
     service: 'Laravel CRM',
@@ -444,6 +447,10 @@ export const projekte: Projekt[] = [
     cardAccent: '#38BDF8',
   },
 ];
+
+/** Kennzahlen aus den Referenzen — aktualisieren sich mit jedem neuen Projekt automatisch */
+export const PROJEKT_ANZAHL = projekte.length;
+export const KUNDEN_ANZAHL = new Set(projekte.map(p => p.kunde ?? p.client)).size;
 
 export const serviceBadge: Record<ServiceType, { label: string; bg: string; text: string }> = {
   migration: { label: 'Migration', bg: 'bg-accent-50', text: 'text-accent-600' },

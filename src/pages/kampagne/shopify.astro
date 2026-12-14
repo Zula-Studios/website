@@ -8,7 +8,7 @@ import LandingLayout from '@/layouts/LandingLayout.astro';
 import { SITE } from '@/config/site';
 import Icon from '@/components/Icon.astro';
 import { faqPageSchema, serviceSchema } from '@/lib/schema';
-import { projekte } from '@/data/projekte';
+import { projekte, PROJEKT_ANZAHL, KUNDEN_ANZAHL } from '@/data/projekte';
 
 const referenzenCases = projekte.filter(
   p => p.tags.includes('Shopify') || p.serviceType === 'shop' || p.serviceType === 'migration',
@@ -19,8 +19,8 @@ const results = [
   { value: '-71 %',  label: 'Ladezeit'                },
   { value: '0',      label: 'Tage Downtime'           },
   { value: '+105 %', label: 'Organischer Traffic'     },
-  { value: '98 %',   label: 'Kundenzufriedenheit'     },
-  { value: '10+',   label: 'Projekte abgeschlossen'  },
+  { value: String(KUNDEN_ANZAHL), label: 'Kunden mit Referenzprojekt' },
+  { value: String(PROJEKT_ANZAHL), label: 'Projekte abgeschlossen'  },
 ];
 
 const painPoints = [
@@ -91,7 +91,7 @@ const lpSchema = [
           </h1>
 
           <p class="text-white/75 text-[15px] lg:text-base leading-relaxed mb-8 max-w-[480px]">
-            Neue Shops, WooCommerce-Migrationen ohne Downtime und Custom-Entwicklung mit Laravel, Next.js und Astro. Feste Ansprechpartner, 10+ abgeschlossene Projekte.
+            Neue Shops, WooCommerce-Migrationen ohne Downtime und Custom-Entwicklung mit Laravel, Next.js und Astro. Feste Ansprechpartner, {PROJEKT_ANZAHL} abgeschlossene Projekte.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
