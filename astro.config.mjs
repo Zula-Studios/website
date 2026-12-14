@@ -36,6 +36,7 @@ export default defineConfig({
     '/leistungen/individuelle-entwicklung': { status: 301, destination: '/leistungen/ki-beratung' },
     '/referenzen/unfallpaten-crm-laravel': { status: 301, destination: '/referenzen/unfallpaten-crm' },
     '/karriere/individuelle-entwicklung': { status: 301, destination: '/karriere' },
+    '/karriere/shopify-entwickler': { status: 302, destination: '/karriere' },
     '/webseite-barbershops': { status: 301, destination: '/barbershop-webseite' },
     '/leistungen/wordpress-astro-migration': { status: 301, destination: '/leistungen/ki-beratung' },
   },

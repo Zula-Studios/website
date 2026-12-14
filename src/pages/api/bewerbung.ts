@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { emailHeader, emailSummaryStyle, EMAIL_LINK_STYLE } from '@/lib/email-layout';
 import { applicationConfirmationHtml } from '@/lib/email-confirmation-templates';
-import { getStelleLabel } from '@/data/careers';
+import { getStelleLabel, careerJobs } from '@/data/careers';
 import { getSmtpConfig, responseWhenSmtpNotConfigured, sendSmtpMail } from '@/lib/smtp-mail';
 import { SITE } from '@/config/site';
 
@@ -13,7 +13,7 @@ const TO_EMAIL = SITE.email;
 const MAX_CV_BYTES = 4 * 1024 * 1024;
 
 const ALLOWED_STELLE = new Set([
-  'shopify-entwickler',
+  ...careerJobs.map((j) => j.slug),
   'initiativ',
 ]);
 

@@ -18,14 +18,17 @@ export type CareerJob = {
   weOffer: string[];
   leistungHref: string;
   leistungLabel: string;
+  /** false = Stelle ist nicht ausgeschrieben (Daten bleiben für später erhalten) */
+  aktiv?: boolean;
 };
 
 export const CAREERS_DATE_POSTED = '2026-04-17';
 export const CAREERS_VALID_THROUGH = '2027-04-17';
 
-export const careerJobs: CareerJob[] = [
+export const allCareerJobs: CareerJob[] = [
   {
     slug: 'shopify-entwickler',
+    aktiv: false,
     title: 'Shopify Entwickler (m/w/d)',
     cardTitle: 'Shopify Entwickler',
     tag: 'E-Commerce · Themes · Apps',
@@ -67,6 +70,9 @@ export const careerJobs: CareerJob[] = [
     leistungLabel: 'Shopify Shop erstellen',
   },
 ];
+
+/** Aktuell ausgeschriebene Stellen */
+export const careerJobs = allCareerJobs.filter((j) => j.aktiv !== false);
 
 export function getCareerBySlug(slug: string): CareerJob | undefined {
   return careerJobs.find((j) => j.slug === slug);

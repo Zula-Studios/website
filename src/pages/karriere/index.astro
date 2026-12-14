@@ -92,7 +92,7 @@ const schema = [
         <div class="mt-10 flex flex-wrap gap-2.5">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 text-[12px] text-white/70">
             <span class="w-1.5 h-1.5 rounded-full bg-[#00F573]"></span>
-            {careerJobs.length} offene {careerJobs.length === 1 ? 'Stelle' : 'Stellen'}
+            {careerJobs.length === 0 ? 'Derzeit keine Vakanzen' : `${careerJobs.length} offene ${careerJobs.length === 1 ? 'Stelle' : 'Stellen'}`}
           </span>
           <span class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/15 text-[12px] text-white/70">
             Hamburg · Remote DE
@@ -139,12 +139,24 @@ const schema = [
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 lg:mb-14">
         <div>
           <SectionLabel tone="emerald" class="mb-2">Offene Positionen</SectionLabel>
-          <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] text-2xl lg:text-3xl">Finde deine Rolle</h2>
+          <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] text-2xl lg:text-3xl">{careerJobs.length === 0 ? 'Aktuell alles besetzt' : 'Finde deine Rolle'}</h2>
         </div>
-        <p class="text-sm text-[#88888F] max-w-md sm:text-right">
-          Klicke dich in die vollständige Ausschreibung — dort findest du Aufgaben, Anforderungen und Benefits im Detail.
-        </p>
+        {careerJobs.length > 0 && (
+          <p class="text-sm text-[#88888F] max-w-md sm:text-right">
+            Klicke dich in die vollständige Ausschreibung — dort findest du Aufgaben, Anforderungen und Benefits im Detail.
+          </p>
+        )}
       </div>
+
+      {careerJobs.length === 0 && (
+        <div class="rounded-2xl border border-[#E4E4EA] bg-white p-8 lg:p-12 text-center max-w-2xl mx-auto" data-reveal>
+          <h3 class="font-bold text-[#0C0C0F] text-xl lg:text-2xl tracking-[-0.02em] mb-3">Derzeit keine Vakanzen</h3>
+          <p class="text-[#62626E] text-[15px] leading-relaxed mb-7">
+            Aktuell haben wir keine offenen Stellen. Du möchtest trotzdem mit uns arbeiten? Schick uns gern eine Initiativbewerbung — wir melden uns, sobald es passt.
+          </p>
+          <a href="/karriere/bewerben?stelle=initiativ" class="btn btn-primary uppercase tracking-[0.05em] text-[13px]">Initiativ bewerben</a>
+        </div>
+      )}
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {careerJobs.map((job, i) => (
