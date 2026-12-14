@@ -1,0 +1,373 @@
+---
+/**
+ * Gemeinsame Bewegungs-Ebene für die Branchen-Landingpages
+ * (barbershop-webseite, webseite-barbershops, gebaeudereinigung).
+ *
+ * Im <head> einbinden. Stellt bereit:
+ * - Vollbild-Hero mit Hintergrundvideo (.lm-hero …)
+ * - Reveal-on-scroll: [data-reveal] (up | left | right | scale | lift | fade)
+ *   und [data-stagger] (direkte Kinder erscheinen nacheinander)
+ * - Hero-Einstieg beim Laden: [data-hero-item] mit style="--i:n"
+ * - Zähl-Animation: [data-count] (Text ist der Endwert, ohne JS sichtbar)
+ * - Fortschrittslinie entlang von Schritten: [data-progress] (ol > li > span)
+ * - Hero-Parallaxe: [data-hero] mit [data-hero-video] und [data-hero-content]
+ *
+ * Inhalte sind ohne JavaScript sichtbar: versteckt wird nur, wenn <html>
+ * die Klasse „js“ trägt. Bei „Bewegung reduzieren“ entfallen alle
+ * Transformationen, das Video bleibt als Standbild stehen.
+ */
+interface Props {
+  /** Poster des Hero-Videos – wird früh geladen (LCP). */
+  poster?: string;
+}
+const { poster } = Astro.props;
+---
+
+{poster && <link rel="preload" as="image" href={poster} fetchpriority="high" />}
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    // Sicherheitsnetz: lädt das Bewegungs-Skript nicht, wird alles sichtbar.
+    setTimeout(function () {
+      if (!root.classList.contains('lm-ready')) root.classList.remove('js');
+    }, 2500);
+  })();
+</script>
+
+<style is:global>
+  :root { --lm-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* ── Hero mit Hintergrundvideo ─────────────────────────────── */
+  .lm-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: min(86svh, 760px);
+    padding-block: clamp(4.5rem, 9vw, 7rem) clamp(5rem, 9vw, 7.5rem);
+    background: #0A0A0C;
+    color: #fff;
+  }
+  .lm-hero__media { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .lm-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0A0A0C;
+    will-change: transform;
+  }
+  .lm-hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,10,12,.55) 0%, rgba(10,10,12,0) 28%),
+      rgba(10,10,12,.66);
+  }
+  .lm-hero__fade {
+    position: absolute;
+    inset: auto 0 0;
+    height: 7rem;
+    background: linear-gradient(to top, #0A0A0C, rgba(10,10,12,0));
+  }
+  .lm-hero__inner { position: relative; width: 100%; }
+  .lm-hero__copy { max-width: 38rem; will-change: transform, opacity; }
+  .lm-hero__caption {
+    position: absolute;
+    right: max(1.125rem, calc((100vw - 1120px) / 2 + 2.5rem));
+    bottom: 1.75rem;
+    z-index: 1;
+    max-width: 17rem;
+    margin: 0;
+    padding-left: .75rem;
+    border-left: 2px solid #00F573;
+    color: rgba(255,255,255,.62);
+    font-size: .75rem;
+    line-height: 1.55;
+  }
+  @media (min-width: 900px) {
+    .lm-hero__shade {
+      background:
+        linear-gradient(90deg, rgba(10,10,12,.94) 0%, rgba(10,10,12,.84) 36%, rgba(10,10,12,.42) 68%, rgba(10,10,12,.22) 100%),
+        linear-gradient(180deg, rgba(10,10,12,.5) 0%, rgba(10,10,12,0) 30%);
+    }
+  }
+  @media (max-width: 899px) {
+    .lm-hero__caption { display: none; }
+  }
+
+  /* Hero-Einstieg beim Laden */
+  @keyframes lm-hero-in {
+    from { opacity: 0; transform: translate3d(0, 22px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+  .js [data-hero-item] {
+    animation: lm-hero-in .9s var(--lm-ease) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+
+  /* ── Reveal on scroll ──────────────────────────────────────── */
+  .js [data-reveal]:not(.lm-done),
+  .js [data-stagger] > :not(.lm-done) {
+    transition:
+      opacity .8s var(--lm-ease) var(--rd, 0ms),
+      transform .9s var(--lm-ease) var(--rd, 0ms);
+  }
+  .js [data-reveal]:not(.is-in),
+  .js [data-stagger] > :not(.is-in) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  .js [data-reveal="left"]:not(.is-in)  { transform: translate3d(-36px, 0, 0); }
+  .js [data-reveal="right"]:not(.is-in) { transform: translate3d(36px, 0, 0); }
+  .js [data-reveal="scale"]:not(.is-in) { transform: scale(.94); }
+  .js [data-reveal="lift"]:not(.is-in)  { transform: translate3d(0, 48px, 0) scale(.97); }
+  .js [data-reveal="fade"]:not(.is-in)  { transform: none; }
+
+  /* Zahlen ruhig halten, während sie zählen */
+  [data-count] { font-variant-numeric: tabular-nums; }
+
+  /* ── Fortschrittslinie entlang der Schritte ───────────────── */
+  [data-progress] { position: relative; --p: 1; }
+  .js [data-progress] { --p: 0; }
+  [data-progress] > li { position: relative; z-index: 1; transition: border-color .5s ease, box-shadow .5s ease, transform .35s var(--lm-ease); }
+  [data-progress]::before,
+  [data-progress]::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  [data-progress]::before { background: #E4E4E9; }
+  [data-progress]::after {
+    background: linear-gradient(180deg, #00F573, #00C45C);
+    transform: scaleY(var(--p));
+    transform-origin: top;
+  }
+  [data-progress].lm-row::before,
+  [data-progress].lm-row::after {
+    left: 16.67%;
+    right: 16.67%;
+    top: var(--lm-line-y, 4.75rem);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  [data-progress].lm-row::before { background: #E4E4E9; }
+  [data-progress].lm-row::after {
+    background: linear-gradient(90deg, #00F573, #00C45C);
+    transform: scaleX(var(--p));
+    transform-origin: left;
+  }
+  [data-progress] > li > span {
+    display: inline-flex;
+    align-items: center;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    transition: background-color .45s ease, color .45s ease;
+  }
+  html [data-progress] > li.is-active { border-color: #BDF2D2; box-shadow: 0 18px 40px -28px rgba(0,196,92,.55); }
+  html [data-progress] > li.is-active > span { background: #00F573; color: #0A0A0C; }
+
+  /* ── Bewegung reduzieren ───────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-hero-item] { animation: none; }
+    .js [data-reveal],
+    .js [data-stagger] > * {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .lm-hero__video,
+    .lm-hero__copy { transform: none !important; opacity: 1 !important; will-change: auto; }
+    [data-progress] { --p: 1 !important; }
+    [data-progress]::after,
+    [data-progress] > li,
+    [data-progress] > li > span { transition: none !important; }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('lm-ready');
+
+  // ── Hero-Video: Standbild bei reduzierter Bewegung, Pause außerhalb des Viewports
+  const heroVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-hero-video]'));
+  if (reduceMotion) {
+    heroVideos.forEach(video => {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  } else if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      });
+    }, { threshold: 0 });
+    heroVideos.forEach(video => videoObserver.observe(video));
+  }
+
+  // ── Reveal on scroll mit Staffelung
+  document.querySelectorAll<HTMLElement>('[data-stagger]').forEach(group => {
+    const variant = group.dataset.stagger || '';
+    Array.from(group.children).forEach(child => {
+      if (!(child instanceof HTMLElement) || child.hasAttribute('data-reveal')) return;
+      child.setAttribute('data-reveal', variant);
+    });
+  });
+  const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+  const finish = (el: HTMLElement, delay: number) => {
+    window.setTimeout(() => {
+      el.classList.add('lm-done');
+      el.style.removeProperty('--rd');
+    }, delay + 1000);
+  };
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('is-in', 'lm-done'));
+  } else {
+    const revealObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .map(entry => entry.target as HTMLElement)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      visible.forEach((el, index) => {
+        const delay = Math.min(index, 6) * 90;
+        el.style.setProperty('--rd', `${delay}ms`);
+        el.classList.add('is-in');
+        revealObserver.unobserve(el);
+        finish(el, delay);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+
+  // ── Zähl-Animation
+  const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
+  if (!reduceMotion && 'IntersectionObserver' in window && counters.length) {
+    const format = new Intl.NumberFormat('de-DE');
+    const runCount = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      if (!Number.isFinite(target)) return;
+      const duration = 1300;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = format.format(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        runCount(entry.target as HTMLElement);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => {
+      // Nur Zahlen unterhalb des sichtbaren Bereichs auf 0 setzen
+      if (el.getBoundingClientRect().top > window.innerHeight) el.textContent = '0';
+      countObserver.observe(el);
+    });
+  }
+
+  // ── Fortschrittslinie und Hero-Parallaxe (ein gemeinsamer Scroll-Takt)
+  const progressLists = Array.from(document.querySelectorAll<HTMLElement>('[data-progress]'));
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const heroMedia = hero?.querySelector<HTMLElement>('[data-hero-video]') ?? null;
+  const heroContent = hero?.querySelector<HTMLElement>('[data-hero-content]') ?? null;
+
+  const updateLayout = () => {
+    progressLists.forEach(list => {
+      const columns = getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length;
+      list.classList.toggle('lm-row', columns > 1);
+      const firstImg = list.querySelector('li img') as HTMLElement | null;
+      const firstLi = list.querySelector('li') as HTMLElement | null;
+      if (firstImg && firstLi) {
+        const y = firstImg.getBoundingClientRect().top - list.getBoundingClientRect().top + firstImg.offsetHeight / 2;
+        list.style.setProperty('--lm-line-y', `${Math.round(y)}px`);
+      }
+    });
+  };
+
+  const updateProgress = () => {
+    const vh = window.innerHeight;
+    progressLists.forEach(list => {
+      const rect = list.getBoundingClientRect();
+      if (rect.bottom < -vh || rect.top > vh * 2) return;
+      const items = Array.from(list.children) as HTMLElement[];
+      const isRow = list.classList.contains('lm-row');
+      const p = isRow
+        ? Math.min(Math.max((vh * 0.85 - rect.top) / (vh * 0.45), 0), 1)
+        : Math.min(Math.max((vh * 0.7 - rect.top) / rect.height, 0), 1);
+      list.style.setProperty('--p', p.toFixed(4));
+      items.forEach((item, index) => {
+        let active: boolean;
+        if (isRow) {
+          const threshold = items.length > 1 ? (index / (items.length - 1)) * 0.97 : 0;
+          active = p > 0.02 && p >= threshold;
+        } else {
+          const r = item.getBoundingClientRect();
+          active = r.top + r.height / 2 < vh * 0.7;
+        }
+        item.classList.toggle('is-active', active);
+      });
+    });
+  };
+
+  const updateHero = () => {
+    if (!hero) return;
+    const y = window.scrollY;
+    const h = hero.offsetHeight;
+    if (y > h * 1.2) return;
+    if (heroMedia) heroMedia.style.transform = `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)`;
+    if (heroContent) {
+      const t = Math.min(y / (h * 0.9), 1);
+      heroContent.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
+      heroContent.style.opacity = String(1 - t * 0.55);
+    }
+  };
+
+  if (reduceMotion) {
+    progressLists.forEach(list => {
+      list.style.setProperty('--p', '1');
+      Array.from(list.children).forEach(item => item.classList.add('is-active'));
+    });
+    updateLayout();
+    window.addEventListener('resize', updateLayout, { passive: true });
+  } else {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateProgress();
+        updateHero();
+        ticking = false;
+      });
+    };
+    updateLayout();
+    updateProgress();
+    updateHero();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { updateLayout(); onScroll(); }, { passive: true });
+    window.addEventListener('load', () => { updateLayout(); onScroll(); });
+  }
+</script>

@@ -11,7 +11,7 @@ import { processIcons } from '@/data/visuals';
 const pageUrl = `${SITE.url}/leistungen/shopify-migration`;
 
 const caseTeasers = [...projekte]
-  .filter(p => p.techStack.some(t => t.includes('Shopify')))
+  .filter(p => p.schwerpunkte.some(t => t.includes('Shopify')))
   .sort((a, b) => Number(b.featured) - Number(a.featured))
   .slice(0, 2);
 

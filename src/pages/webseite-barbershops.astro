@@ -1,6 +1,7 @@
 ---
 import SEO from '@/components/SEO.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
+import LandingMotion from '@/components/LandingMotion.astro';
 import { SITE } from '@/config/site';
 import { faqPageSchema, serviceSchema } from '@/lib/schema';
 
@@ -114,6 +115,7 @@ const seoDescription = city
       canonical="/webseite-barbershops"
       schema={pageSchema}
     />
+    <LandingMotion poster="/videos/branche-barber-poster.jpg" />
 
     <style is:global>
       :root {
@@ -158,60 +160,65 @@ const seoDescription = city
 
     <main>
       <!-- Hero -->
-      <section class="hero bg-[#0A0A0C]">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <p class="eyebrow text-[#9898A0]">
-                {city ? `Webseiten für Barbershops ${localLabel}` : 'Webseiten für Barbershops & Friseure'}
-              </p>
-              <h1 class="hero-title">
-                {city ? (
-                  <>
-                    <span>Mehr Termine</span>
-                    <span>für Barbershops {localLabel}.</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Mehr Termine.</span>
-                    <span>Weniger Anrufe.</span>
-                  </>
-                )}
-              </h1>
-              <p class="hero-description">
-                {city
-                  ? `Salon-Webseite ${localLabel}, die zu Ihrem Stil passt – mit klarer Terminbuchung statt Telefonkette.`
-                  : `Salon-Webseite aus Hamburg: Ihr Stil online, Termine direkt buchbar – weniger Anrufe, mehr volle Stühle.`}
-              </p>
+      <section class="hero lm-hero" data-hero>
+        <div class="lm-hero__media" aria-hidden="true">
+          <video
+            class="lm-hero__video"
+            poster="/videos/branche-barber-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-hero-video
+          >
+            <source src="/videos/branche-barber.webm" type="video/webm" />
+            <source src="/videos/branche-barber.mp4" type="video/mp4" />
+          </video>
+          <div class="lm-hero__shade"></div>
+          <div class="lm-hero__fade"></div>
+        </div>
+        <div class="container lm-hero__inner">
+          <div class="hero-copy lm-hero__copy" data-hero-content>
+            <p class="eyebrow" data-hero-item style="--i:0">
+              {city ? `Webseiten für Barbershops ${localLabel}` : 'Webseiten für Barbershops & Friseure'}
+            </p>
+            <h1 class="hero-title" data-hero-item style="--i:1">
+              {city ? (
+                <>
+                  <span>Mehr Termine</span>
+                  <span>für Barbershops {localLabel}.</span>
+                </>
+              ) : (
+                <>
+                  <span>Mehr Termine.</span>
+                  <span>Weniger Anrufe.</span>
+                </>
+              )}
+            </h1>
+            <p class="hero-description" data-hero-item style="--i:2">
+              {city
+                ? `Salon-Webseite ${localLabel}, die zu Ihrem Stil passt – mit klarer Terminbuchung statt Telefonkette.`
+                : `Salon-Webseite aus Hamburg: Ihr Stil online, Termine direkt buchbar – weniger Anrufe, mehr volle Stühle.`}
+            </p>
+            <div data-hero-item style="--i:3">
               <a href="#kontakt" class="cta hero-cta">Kostenloses Erstgespräch sichern</a>
-              <p class="mt-5 text-[12.5px] leading-5 text-white/50">Unverbindlich · 15 Minuten · Ohne Verkaufsdruck</p>
             </div>
-
-            <figure class="barber-photo">
-              <img
-                src="/images/barbershop-hero.jpg"
-                alt="Barber bei einem präzisen Haarschnitt in einem modernen Salon"
-                width="1024"
-                height="683"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <figcaption>Ihr Handwerk verdient einen Auftritt, der genauso professionell wirkt.</figcaption>
-            </figure>
+            <p class="mt-5 text-[12.5px] leading-5 text-white/60" data-hero-item style="--i:4">Unverbindlich · 15 Minuten · Ohne Verkaufsdruck</p>
           </div>
         </div>
+        <p class="lm-hero__caption">Ihr Handwerk verdient einen Auftritt, der genauso professionell wirkt.</p>
       </section>
 
       <!-- Probleme -->
       <section class="section">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="eyebrow">Kommt Ihnen das bekannt vor?</p>
             <h2>{city ? `Guter Salon ${localLabel} – online spürt man es nicht?` : 'Guter Salon – aber online spürt man es nicht?'}</h2>
             <p>Bevor ein neuer Kunde Ihren Stuhl erlebt, erlebt er Ihre Webseite.</p>
           </div>
-          <ol class="problem-list">
+          <ol class="problem-list" data-stagger="left">
             {probleme.map((problem, index) => (
               <li>
                 <span>{String(index + 1).padStart(2, '0')}</span>
@@ -226,12 +233,12 @@ const seoDescription = city
       <section id="vorteile" class="section bg-[#F4F5F7] scroll-mt-16">
         <div class="container">
           <div class="benefits-grid">
-            <div class="section-intro benefits-intro">
+            <div class="section-intro benefits-intro" data-reveal>
               <p class="eyebrow">Die Lösung</p>
               <h2>Ihre Webseite macht Lust auf den ersten Termin.</h2>
               <p>Sie zeigt Ihren Stil, beantwortet wichtige Fragen und führt direkt zur Buchung.</p>
             </div>
-            <div class="benefit-list">
+            <div class="benefit-list" data-stagger>
               {vorteile.map(vorteil => (
                 <div class="benefit-row">
                   <img src={vorteil.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -247,11 +254,11 @@ const seoDescription = city
       <!-- Prozess -->
       <section id="ablauf" class="section bg-[#FAFAF8] border-y border-[#EBEBEF] scroll-mt-16">
         <div class="container">
-          <div class="section-intro process-intro">
+          <div class="section-intro process-intro" data-reveal>
             <p class="eyebrow">Einfacher Ablauf</p>
             <h2>In drei Schritten zur neuen Webseite.</h2>
           </div>
-          <ol class="process-list">
+          <ol class="process-list" data-stagger="lift" data-progress>
             {ablauf.map(schritt => (
               <li>
                 <img src={schritt.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -261,7 +268,7 @@ const seoDescription = city
               </li>
             ))}
           </ol>
-          <p class="process-note">
+          <p class="process-note" data-reveal="fade">
             Schon Preise vergleichen?{' '}
             <a href={pricingHref} class="font-semibold text-[#00C45C] hover:underline">Pakete ansehen</a>
           </p>
@@ -271,8 +278,8 @@ const seoDescription = city
       <!-- FAQ -->
       <section id="faq" class="section bg-[#FAFAF8] border-y border-[#EBEBEF] scroll-mt-16">
         <div class="container max-w-3xl">
-          <div class="section-intro"><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet.</h2></div>
-          <div>
+          <div class="section-intro" data-reveal><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet.</h2></div>
+          <div data-stagger>
             {faqs.map((faq, index) => (
               <details class="faq-item border-t border-[#D4D4D9]">
                 <summary><span>{faq.q}</span><span aria-hidden="true">+</span></summary>
@@ -295,7 +302,7 @@ const seoDescription = city
       <section id="kontakt" class="section bg-white border-t border-[#E4E6EB] scroll-mt-16">
         <div class="container">
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-12 lg:gap-16 items-center">
-            <div>
+            <div data-reveal>
               <p class="eyebrow">Jetzt starten</p>
               <h2 class="contact-title">
                 {city ? `Lassen Sie uns über Ihren Salon ${localLabel} sprechen.` : 'Lassen Sie uns über Ihren Salon sprechen.'}
@@ -311,7 +318,7 @@ const seoDescription = city
               </p>
             </div>
 
-            <div>
+            <div data-reveal="scale">
               <div class="h-1 bg-[#00F573] rounded-t-lg"></div>
               <div class="bg-white rounded-b-lg border border-[#E4E6EB] border-t-0 px-5 py-7 sm:px-8 shadow-sm">
                 <h3 class="m-0 mb-1 text-[17px] leading-[1.45] font-bold">Kostenloses Erstgespräch anfragen</h3>
@@ -405,34 +412,21 @@ const seoDescription = city
   .cta:hover { background: #3FF98F; }
   .cta.is-loading { opacity: .7; pointer-events: none; }
   .header-cta { min-height: 2.75rem; padding-block: .65rem; }
-  .hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 3rem; align-items: center; }
-  .hero-title { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: -.035em; }
+  .hero-title { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2.4rem, 5.6vw, 4.1rem); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: -.035em; }
   .hero-title span { display: block; }
   .hero-title span + span { color: #00F573; }
-  .hero-description { max-width: 31.25rem; margin: 0 0 1.75rem; color: rgba(255,255,255,.75); font-size: .9375rem; line-height: 1.65; }
-  .hero .eyebrow { color: rgba(255,255,255,.55); }
+  .hero-description { max-width: 31.25rem; margin: 0 0 1.75rem; color: rgba(255,255,255,.8); font-size: .9375rem; line-height: 1.65; }
+  .hero .eyebrow { color: #00F573; }
+  .hero-cta { box-shadow: 0 10px 30px -10px rgba(0,245,115,.55); }
   .contact-title { max-width: 30rem; margin: 0 0 1rem; color: #0A0A0C; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
 
-  .barber-photo { width: 100%; max-width: 480px; margin: 0 auto; }
-  .barber-photo img { display: block; width: 100%; height: auto; border: 1px solid #E4E6EB; border-radius: .625rem; }
-  .barber-photo figcaption { margin-top: .75rem; padding-left: .75rem; border-left: 2px solid #00F573; color: rgba(255,255,255,.55); font-size: .75rem; line-height: 1.55; }
-
   @media (min-width: 640px) {
-    .hero-description { font-size: 1rem; }
-  }
-
-  @media (min-width: 900px) {
-    .hero-grid { grid-template-columns: minmax(0,1fr) 440px; gap: 2rem; }
-  }
-
-  @media (min-width: 1200px) {
-    .hero-grid { grid-template-columns: minmax(0,1fr) 480px; gap: 3rem; }
+    .hero-description { font-size: 1.0625rem; }
   }
 
   .problem-list { max-width: 48rem; margin: 0; padding: 0; list-style: none; }
   .problem-list li { display: grid; grid-template-columns: 2.25rem minmax(0,1fr); gap: 1rem; align-items: center; padding: 1.25rem 0; border-top: 1px solid #DCDCE2; }
-  .problem-list li > span { color: #00C45C; font-size: .8125rem; font-weight: 700; line-height: 1.6; }
+  .problem-list li > span { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 999px; background: #ECFFF4; color: #00C45C; font-size: .8125rem; font-weight: 700; line-height: 1; }
   .problem-list h3, .benefit-row h3 { margin: 0 0 .3rem; font-size: .9375rem; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
   .problem-list p, .benefit-row p { margin: 0; color: #62626E; font-size: .84375rem; line-height: 1.6; }
   .problem-list h3 { font-size: 1rem; }
@@ -441,7 +435,8 @@ const seoDescription = city
   .benefits-intro, .benefit-list { min-width: 0; }
   .benefit-list { border-top: 1px solid #E4E6EB; }
   .benefit-row { display: grid; grid-template-columns: 4.75rem minmax(0,1fr); gap: 1rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid #E4E6EB; }
-  .benefit-row img { width: 4.75rem; height: 4.75rem; object-fit: contain; }
+  .benefit-row img { width: 4.75rem; height: 4.75rem; object-fit: contain; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .benefit-row:hover img { transform: scale(1.06) rotate(-2deg); }
   .benefit-row h3 { color: #0A0A0C; }
   .benefit-row p { color: #62626E; }
 

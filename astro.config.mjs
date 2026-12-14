@@ -31,8 +31,12 @@ export default defineConfig({
   // Eingestellte Leistungen dauerhaft (301) auf die passendste Seite umleiten,
   // damit Rankings und Backlinks erhalten bleiben
   redirects: {
-    '/leistungen/astro-websites': { status: 301, destination: '/leistungen/landingpages' },
-    '/leistungen/wordpress-astro-migration': { status: 301, destination: '/leistungen/individuelle-entwicklung' },
+    '/leistungen/astro-websites': { status: 301, destination: '/leistungen/shopify-shop-erstellen' },
+    '/leistungen/landingpages': { status: 301, destination: '/leistungen/shopify-shop-erstellen' },
+    '/leistungen/individuelle-entwicklung': { status: 301, destination: '/leistungen/ki-beratung' },
+    '/referenzen/unfallpaten-crm-laravel': { status: 301, destination: '/referenzen/unfallpaten-crm' },
+    '/karriere/individuelle-entwicklung': { status: 301, destination: '/karriere' },
+    '/leistungen/wordpress-astro-migration': { status: 301, destination: '/leistungen/ki-beratung' },
   },
 
   vite: {

@@ -7,13 +7,16 @@ import { services, serviceNavLabel } from '@/data/services';
 import SectionLabel from '@/components/SectionLabel.astro';
 import DarkHero from '@/components/DarkHero.astro';
 import { localBusinessSchema } from '@/lib/schema';
+import { pakete } from '@/data/pakete';
+
+const paketData = JSON.stringify(Object.fromEntries(pakete.map(p => [p.slug, `${p.title} (${p.preis})`])));
 
 const contactPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Projekt starten – Erstgespräch Zula Studios Hamburg',
   description:
-    'Kostenloses Erstgespräch und unverbindliches Angebot für Shopify- und Web-Projekte — Shopify Agentur Hamburg.',
+    'Kostenloses Erstgespräch und unverbindliches Angebot für Shopify- und KI-Projekte — Digitalagentur Hamburg.',
   url: `${SITE.url}/projekt-starten`,
   mainEntity: { '@id': `${SITE.url}/#localservice` },
 };
@@ -36,7 +39,7 @@ const trust = [
 
 <BaseLayout
   title="Projekt starten – kostenloses Erstgespräch"
-  description="Kostenloses Erstgespräch & unverbindliches Angebot von Zula Studios Hamburg: Shopify, Migration, Web & KI. Kurzes Formular, Antwort in 24 Stunden."
+  description="Kostenloses Erstgespräch & unverbindliches Angebot von Zula Studios Hamburg: Shopify, Migration & KI. Kurzes Formular, Antwort in 24 Stunden."
   schema={schema}
   darkHero={false}
   breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Projekt starten', url: '/projekt-starten' }]}
@@ -50,7 +53,7 @@ const trust = [
     imageHeight={724}
     crumbs={[{ label: 'Startseite', href: '/' }, { label: 'Projekt starten' }]}
   >
-    <p>Unverbindliches Angebot für Shopify und Web — aus Hamburg, für Unternehmen in HH und ganz Deutschland.</p>
+    <p>Unverbindliches Angebot für Shopify und KI — aus Hamburg, für Unternehmen in HH und ganz Deutschland.</p>
   </DarkHero>
 
   <!-- MAIN -->
@@ -122,7 +125,11 @@ const trust = [
             <p class="text-[#88888F] text-sm">Optional – ein Klick reicht. Alles Weitere klären wir im Gespräch.</p>
           </div>
 
-          <form id="project-form" novalidate>
+          <form id="project-form" novalidate data-pakete={paketData}>
+            <input type="hidden" name="paket" id="paket-input" />
+            <div id="paket-hinweis" class="hidden mb-6 rounded-2xl border border-[#00F573]/40 bg-[#ECFFF4] px-4 py-3 text-[14px] text-[#0A0A0C]">
+              Ausgewähltes Paket: <strong id="paket-name"></strong>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
               {serviceOptions.map(s => (
                 <label class="service-option cursor-pointer">
@@ -338,4 +345,19 @@ const trust = [
   form?.addEventListener('change', saveState);
 
   restoreState();
+
+  // Paket aus /pakete übernehmen (?paket=slug)
+  const paketSlug = new URLSearchParams(window.location.search).get('paket');
+  if (form && paketSlug) {
+    let paketMap: Record<string, string> = {};
+    try { paketMap = JSON.parse(form.dataset.pakete ?? '{}'); } catch { /* ignore */ }
+    const label = paketMap[paketSlug];
+    if (label) {
+      const input = document.getElementById('paket-input') as HTMLInputElement | null;
+      if (input) input.value = paketSlug;
+      const nameEl = document.getElementById('paket-name');
+      if (nameEl) nameEl.textContent = label;
+      document.getElementById('paket-hinweis')?.classList.remove('hidden');
+    }
+  }
 </script>

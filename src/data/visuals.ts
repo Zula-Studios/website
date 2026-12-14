@@ -11,6 +11,8 @@ export const iso = {
   code: '/images/body/body-code.jpg',
   target: '/images/body/body-target.jpg',
   landing: '/images/body/body-landing.jpg',
+  ki: '/images/body/body-ki.jpg',
+  automation: '/images/body/body-automation.jpg',
   shopify: '/images/units/unit-shopify.jpg',
   migration: '/images/units/unit-migration.jpg',
   astro: '/images/units/unit-astro.jpg',

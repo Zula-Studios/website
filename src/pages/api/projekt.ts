@@ -4,6 +4,7 @@ import { projektConfirmationHtml } from '@/lib/email-confirmation-templates';
 import { getSmtpConfig, responseWhenSmtpNotConfigured, sendSmtpMail } from '@/lib/smtp-mail';
 import { SITE } from '@/config/site';
 import { allServices } from '@/data/services';
+import { getPaket } from '@/data/pakete';
 
 export const prerender = false;
 
@@ -40,7 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const { name, email, telefon, nachricht, service, timeline, datenschutz } = body;
+  const { name, email, telefon, nachricht, service, timeline, datenschutz, paket } = body;
 
   if (!name || !email || datenschutz !== 'true') {
     return new Response(JSON.stringify({ error: 'Pflichtfelder fehlen' }), {
@@ -49,7 +50,10 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const serviceLabel  = service ? (SERVICE_LABELS[service] ?? service) : 'Nicht angegeben';
+  const paketInfo     = paket ? getPaket(paket) : undefined;
+  const serviceLabel  = paketInfo
+    ? `Paket ${paketInfo.title} (${paketInfo.preis})`
+    : service ? (SERVICE_LABELS[service] ?? service) : 'Nicht angegeben';
   const timelineLabel = timeline ? (TIMELINE_LABELS[timeline] ?? timeline) : '';
 
   const html = `
@@ -93,7 +97,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const incoming = await sendSmtpMail({
     to: TO_EMAIL,
-    subject: service ? `Neue Projektanfrage: ${serviceLabel} von ${name}` : `Neue Projektanfrage von ${name}`,
+    subject: (service || paketInfo) ? `Neue Projektanfrage: ${serviceLabel} von ${name}` : `Neue Projektanfrage von ${name}`,
     html,
     replyTo: email,
   });

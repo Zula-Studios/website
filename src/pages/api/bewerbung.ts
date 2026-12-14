@@ -14,7 +14,6 @@ const MAX_CV_BYTES = 4 * 1024 * 1024;
 
 const ALLOWED_STELLE = new Set([
   'shopify-entwickler',
-  'individuelle-entwicklung',
   'initiativ',
 ]);
 

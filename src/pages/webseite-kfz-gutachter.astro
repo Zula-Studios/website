@@ -1,0 +1,626 @@
+---
+import SEO from '@/components/SEO.astro';
+import Icon from '@/components/Icon.astro';
+import ConsentBanner from '@/components/ConsentBanner.astro';
+import LandingMotion from '@/components/LandingMotion.astro';
+import { SITE } from '@/config/site';
+import { faqPageSchema, serviceSchema } from '@/lib/schema';
+import { getPaket } from '@/data/pakete';
+import { projekte } from '@/data/projekte';
+
+const PAGE_PATH = '/webseite-kfz-gutachter';
+const VIDEO = '/videos/branche-gutachter';
+
+const paket = getPaket('gutachter-website');
+if (!paket) throw new Error('Paket "gutachter-website" fehlt in src/data/pakete.ts');
+const preisWert = paket.preisWert ?? 99;
+
+// Echte Gutachter-Referenzen aus src/data/projekte.ts
+const REFERENZ_SLUGS = ['easy-kfzgutachten-website', 'kfzgutachter-alhajji-website', 'dnmz-engineering-website'];
+const referenzen = REFERENZ_SLUGS
+  .map(slug => projekte.find(p => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const referenzNamen = referenzen.map(p => p.client);
+const referenzNamenText = referenzNamen.length > 1
+  ? `${referenzNamen.slice(0, -1).join(', ')} und ${referenzNamen.at(-1)}`
+  : referenzNamen.join('');
+
+const problems = [
+  {
+    icon: 'search',
+    title: 'Unsichtbar bei „Gutachter + Stadt“',
+    text: 'Wer nach einem Unfall sucht, ruft das erste Büro an, das Google zeigt. Ohne lokale Sichtbarkeit landet die Anfrage bei jemand anderem.',
+  },
+  {
+    icon: 'building',
+    title: 'Aufträge gehen an Portale und Werkstätten',
+    text: 'Vermittlungsportale und Werkstätten stehen zwischen Ihnen und dem Geschädigten. Der direkte Draht zum Kunden fehlt.',
+  },
+  {
+    icon: 'phone',
+    title: 'Anfragen per Telefon, ohne Fotos',
+    text: 'Jeder Fall beginnt mit Rückfragen: Was ist passiert, wo steht das Fahrzeug, wie sieht der Schaden aus? Das kostet Zeit.',
+  },
+] as const;
+
+const included = [
+  { img: '/images/body/body-style.jpg', title: 'Website im eigenen Design', text: 'Ein Auftritt, der zu Ihrem Büro passt – keine Baukasten-Vorlage.' },
+  { img: '/images/body/body-mobile.jpg', title: 'Online-Schadensmeldung mit Foto-Upload', text: 'Geschädigte melden den Unfall direkt vom Handy – inklusive Schadenfotos.' },
+  { img: '/images/body/body-pin.jpg', title: 'Lokale SEO & Google-Unternehmensprofil', text: 'Damit Sie gefunden werden, wenn in Ihrer Region nach einem Gutachter gesucht wird.' },
+  { img: '/images/body/body-shield.jpg', title: 'Hosting, Updates und Pflege inklusive', text: 'Technik, Sicherheit und Wartung übernehmen wir. Sie kümmern sich um Gutachten.' },
+  { img: '/images/body/body-talk.jpg', title: 'WhatsApp-Kontakt', text: 'Ein Tipp genügt: Kunden schreiben Ihnen direkt per WhatsApp.' },
+];
+
+const reportSteps = [
+  { title: 'Schaden melden', text: 'Der Geschädigte öffnet Ihre Website auf dem Handy und füllt das kurze Schadenformular aus.' },
+  { title: 'Fotos hochladen', text: 'Bilder vom Schaden werden direkt im Formular hochgeladen – noch an der Unfallstelle.' },
+  { title: 'Sie melden sich zurück', text: 'Die Meldung kommt mit Kontaktdaten und Fotos bei Ihnen an. Sie sehen sofort, worum es geht.' },
+];
+
+const faqs = [
+  {
+    q: 'Was kostet die Website für Kfz-Gutachter?',
+    a: `Das Paket startet ab ${preisWert} € pro Monat netto. Statt hoher Einmalkosten zahlen Sie einen planbaren Monatspreis. Den genauen Preis für Ihren Umfang erhalten Sie im schriftlichen Angebot nach dem kostenlosen Erstgespräch.`,
+  },
+  {
+    q: 'Was ist im Monatspreis enthalten?',
+    a: 'Eine Website im eigenen Design, die Online-Schadensmeldung mit Foto-Upload, lokale SEO inklusive Google-Unternehmensprofil, WhatsApp-Kontakt sowie Hosting, Updates und Pflege.',
+  },
+  {
+    q: 'Wie funktioniert die Online-Schadensmeldung?',
+    a: 'Geschädigte füllen auf Ihrer Website ein kurzes Formular aus und laden Fotos vom Schaden direkt vom Smartphone hoch. Die Meldung kommt mit allen Angaben bei Ihnen an, sodass Sie ohne lange Rückfragen einschätzen können, worum es geht.',
+  },
+  {
+    q: 'Gibt es eine Einrichtungsgebühr oder eine Mindestlaufzeit?',
+    a: 'Alle Konditionen – inklusive Laufzeit und eventueller Einmalkosten – stehen transparent in Ihrem schriftlichen Angebot. Das erhalten Sie nach dem kostenlosen Erstgespräch, bevor Sie sich für etwas entscheiden.',
+  },
+  {
+    q: 'Werde ich damit bei Google gefunden?',
+    a: 'Lokale SEO und die Einrichtung bzw. Optimierung Ihres Google-Unternehmensprofils sind Teil des Pakets. Bestimmte Platzierungen kann seriös niemand garantieren – wir legen aber die Grundlage, damit Sie bei Suchen nach einem Gutachter in Ihrer Region sichtbar werden.',
+  },
+  {
+    q: 'Habt ihr schon Websites für Kfz-Gutachter umgesetzt?',
+    a: `Ja, unter anderem für ${referenzNamenText}. Die Projekte finden Sie mit Details in unseren Referenzen.`,
+  },
+];
+
+const pageSchema = [
+  {
+    ...serviceSchema({
+      name: paket.title,
+      description: `Website für Kfz-Sachverständige und Gutachterbüros ab ${preisWert} €/Monat netto: eigenes Design, Online-Schadensmeldung mit Foto-Upload, lokale SEO, WhatsApp-Kontakt sowie Hosting und Pflege inklusive.`,
+      serviceType: 'Web design subscription',
+      url: `${SITE.url}${PAGE_PATH}`,
+    }),
+    provider: { '@id': `${SITE.url}/#organization` },
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: 'Kostenloses Erstgespräch',
+      target: `${SITE.url}${PAGE_PATH}#kontakt`,
+    },
+    audience: { '@type': 'BusinessAudience', name: 'Kfz-Sachverständige und Gutachterbüros' },
+    offers: {
+      '@type': 'Offer',
+      name: paket.title,
+      url: `${SITE.url}${PAGE_PATH}`,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: preisWert,
+        minPrice: preisWert,
+        priceCurrency: 'EUR',
+        unitCode: 'MON',
+        unitText: 'Monat',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+        valueAddedTaxIncluded: false,
+      },
+    },
+  },
+  faqPageSchema(faqs),
+];
+
+const seoTitle = `Website für Kfz-Gutachter – ab ${preisWert} €/Monat`;
+const seoDescription = `Website für Kfz-Sachverständige ab ${preisWert} €/Monat netto: eigenes Design, Online-Schadensmeldung mit Foto-Upload, lokale SEO, Hosting & Pflege inklusive.`;
+---
+
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+
+    <SEO
+      title={seoTitle}
+      description={seoDescription}
+      canonical={PAGE_PATH}
+      schema={pageSchema}
+    />
+    <LandingMotion poster={`${VIDEO}-poster.jpg`} />
+
+    <style is:global>
+      :root {
+        --ink: #0A0A0C;
+        --muted: #62626E;
+        --border: #E4E4E9;
+        --warm: #F4F5F7;
+        --accent: #00C45C;
+        --section: clamp(3.75rem, 7vw, 6rem);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: #fff; font-family: 'Outfit', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+      ::selection { color: #1D273D; background: #00F573; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 1.125rem; }
+      .section { padding-block: var(--section); }
+      .section-intro { max-width: 42rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+      .section-intro h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.16; letter-spacing: -.025em; text-wrap: balance; }
+      .section-intro p { max-width: 38rem; margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+      .eyebrow { margin: 0 0 .75rem; color: #9898A0; font-size: .6875rem; font-weight: 600; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+      @media (min-width: 640px) { .container { padding-inline: 2rem; } }
+      @media (min-width: 1024px) { .container { padding-inline: 2.5rem; } }
+    </style>
+  </head>
+
+  <body>
+    <header class="sticky top-0 z-50 border-b border-[#EBEBEF] bg-white">
+      <div class="container flex h-[60px] items-center justify-between">
+        <a href="/" class="inline-flex items-center" aria-label={`${SITE.name} – Startseite`}>
+          <img src="/images/logo.png" alt="Zula Studios" width="367" height="344" class="h-9 w-auto" style="filter:invert(1);" />
+        </a>
+        <nav class="hidden md:flex items-center gap-7" aria-label="Seitennavigation">
+          <a href="#paket">Paket</a>
+          <a href="#schadensmeldung">Schadensmeldung</a>
+          <a href="#referenzen">Referenzen</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="#kontakt" class="cta header-cta">
+          <span class="sm:hidden">Anfragen</span>
+          <span class="hidden sm:inline">Kostenloses Erstgespräch</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero lm-hero" data-hero>
+        <div class="lm-hero__media" aria-hidden="true">
+          <video
+            class="lm-hero__video"
+            poster={`${VIDEO}-poster.jpg`}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-hero-video
+          >
+            <source src={`${VIDEO}.webm`} type="video/webm" />
+            <source src={`${VIDEO}.mp4`} type="video/mp4" />
+          </video>
+          <div class="lm-hero__shade"></div>
+          <div class="lm-hero__fade"></div>
+        </div>
+        <div class="container lm-hero__inner">
+          <div class="lm-hero__copy" data-hero-content>
+            <p class="eyebrow" data-hero-item style="--i:0">Für Kfz-Sachverständige &amp; Gutachterbüros</p>
+            <h1 data-hero-item style="--i:1">Website für Kfz-Gutachter.<br/><span>Ab {preisWert} € pro Monat.</span></h1>
+            <p class="hero-copy" data-hero-item style="--i:2">
+              Gefunden werden, wenn es gekracht hat: Ihre eigene Website mit Online-Schadensmeldung, Foto-Upload und lokaler SEO – Hosting und Pflege inklusive.
+            </p>
+            <div class="hero-actions" data-hero-item style="--i:3">
+              <a href="#kontakt" class="cta hero-cta">Kostenloses Erstgespräch</a>
+              <a href="#paket" class="hero-link">Was ist enthalten?</a>
+            </div>
+            <p class="hero-note" data-hero-item style="--i:4">Planbarer Monatspreis statt hoher Einmalkosten · Preise netto</p>
+          </div>
+        </div>
+        <p class="lm-hero__caption">Mehr direkte Gutachten-Aufträge aus Ihrer Region – ohne Umweg über Portale.</p>
+      </section>
+
+      <!-- Problem -->
+      <section class="section">
+        <div class="container">
+          <div class="section-intro" data-reveal>
+            <p class="eyebrow">Das Problem</p>
+            <h2>Gute Gutachter verlieren Aufträge, bevor das Telefon klingelt.</h2>
+            <p>Nach einem Unfall sucht der Geschädigte schnell – meist auf dem Handy. Wer dann nicht auftaucht oder keine einfache Kontaktmöglichkeit bietet, geht leer aus.</p>
+          </div>
+          <div class="problem-grid" data-stagger="lift">
+            {problems.map(item => (
+              <article class="problem-card">
+                <span class="problem-card__icon"><Icon name={item.icon} size={20} /></span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Lösung / Paket -->
+      <section id="paket" class="section border-y border-[#E4E4E9] bg-[#FAFAF8] scroll-mt-16">
+        <div class="container">
+          <div class="package-layout">
+            <div>
+              <div class="section-intro" data-reveal>
+                <p class="eyebrow">Die Lösung</p>
+                <h2>Alles, was Ihr Gutachterbüro online braucht.</h2>
+                <p>Ein Paket, ein Ansprechpartner, ein Monatspreis. Wir bauen und betreuen Ihre Website – Sie konzentrieren sich auf Ihre Gutachten.</p>
+              </div>
+              <div class="included-list" data-stagger="left">
+                {included.map(item => (
+                  <p><img src={item.img} alt="" width="160" height="160" loading="lazy" decoding="async" /><span><b>{item.title}</b><span>{item.text}</span></span></p>
+                ))}
+              </div>
+            </div>
+
+            <aside class="price-card" data-reveal="scale" aria-label="Preis">
+              <p class="recommendation">Ein Paket. Alles drin.</p>
+              <h3>{paket.title}</h3>
+              <p class="price-card__lead">{paket.kurz}</p>
+              <p class="price"><span class="price__from">ab</span><strong><span data-count={preisWert}>{preisWert}</span> €</strong><span>/ Monat</span></p>
+              <p class="price-sub">{paket.ergebnis} Preis netto zzgl. USt.</p>
+              <a href="#kontakt" class="cta price-cta">Kostenloses Erstgespräch</a>
+              <ul>
+                {included.map(item => (
+                  <li><Icon name="check" size={14} strokeWidth={2.25} /> <span>{item.title}</span></li>
+                ))}
+              </ul>
+              <p class="price-note">Den genauen Umfang und alle Konditionen erhalten Sie schriftlich im Angebot nach dem kostenlosen Erstgespräch.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Online-Schadensmeldung -->
+      <section id="schadensmeldung" class="section scroll-mt-16">
+        <div class="container">
+          <div class="section-intro" data-reveal>
+            <p class="eyebrow">Online-Schadensmeldung</p>
+            <h2>Der Auftrag kommt mit Fotos – nicht mit Rückfragen.</h2>
+            <p>Statt langer Telefonate meldet der Geschädigte den Schaden direkt auf Ihrer Website. So haben Sie vom ersten Kontakt an alle wichtigen Infos.</p>
+          </div>
+          <ol class="report-steps" data-stagger="lift">
+            {reportSteps.map((step, index) => (
+              <li>
+                <span class="report-steps__num">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="report-hint" data-reveal="fade">
+            <Icon name="message" size={16} /> Lieber schreiben als ausfüllen? Über den WhatsApp-Kontakt erreichen Kunden Sie mit einem Tipp.
+          </p>
+        </div>
+      </section>
+
+      <!-- Referenzen -->
+      {referenzen.length > 0 && (
+        <section id="referenzen" class="section section-dark scroll-mt-16">
+          <div class="container">
+            <div class="section-intro" data-reveal>
+              <p class="eyebrow">Referenzen</p>
+              <h2>Websites, die für Gutachter schon arbeiten.</h2>
+              <p>Wir haben bereits mehrere Kfz-Sachverständige online gebracht – mit schnellen Seiten, Schadenformular und lokaler SEO.</p>
+            </div>
+            <div class="ref-grid" data-stagger="lift">
+              {referenzen.map(projekt => (
+                <a href={`/referenzen/${projekt.slug}`} class="ref-card">
+                  <div class="ref-card__media">
+                    <img src={`/images/cases/${projekt.slug}.jpg`} alt={`Website von ${projekt.client}`} width="800" height="500" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="ref-card__body">
+                    <p class="ref-card__meta">{projekt.industry} · {projekt.jahr}</p>
+                    <h3>{projekt.client}</h3>
+                    <p class="ref-card__tagline">{projekt.tagline}</p>
+                    <dl class="ref-card__metrics">
+                      {projekt.metrics.slice(0, 3).map(metric => (
+                        <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+                      ))}
+                    </dl>
+                    <span class="ref-card__link">Projekt ansehen <Icon name="arrow" size={14} /></span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <!-- Ablauf -->
+      <section class="section">
+        <div class="container">
+          <div class="section-intro process-intro" data-reveal>
+            <p class="eyebrow">So läuft es ab</p>
+            <h2>In vier Schritten zu Ihrer neuen Website.</h2>
+          </div>
+          <ol class="process" data-stagger="lift" data-progress>
+            <li><img src="/images/body/body-talk.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>01</span><h3>Kostenlos sprechen</h3><p>Wir lernen Ihr Büro, Ihre Region und Ihre Ziele kennen.</p></li>
+            <li><img src="/images/body/body-plan.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>02</span><h3>Schriftliches Angebot</h3><p>Sie erhalten Umfang, Preis und Konditionen schwarz auf weiß.</p></li>
+            <li><img src="/images/body/body-style.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>03</span><h3>Website gestalten</h3><p>Wir setzen Design, Schadensmeldung und lokale SEO um.</p></li>
+            <li><img src="/images/body/body-launch.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>04</span><h3>Online gehen</h3><p>Nach Ihrer Freigabe geht die Seite live – wir kümmern uns um Hosting und Pflege.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section border-y border-[#E4E4E9] bg-[#FAFAF8] scroll-mt-16">
+        <div class="container max-w-3xl">
+          <div class="section-intro" data-reveal><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet.</h2></div>
+          {faqs.map(faq => (
+            <details class="faq-item" data-reveal>
+              <summary><span>{faq.q}</span><span aria-hidden="true">+</span></summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section id="kontakt" class="section bg-white scroll-mt-16">
+        <div class="container">
+          <div class="contact-layout">
+            <div data-reveal>
+              <p class="eyebrow">Unverbindlich anfragen</p>
+              <h2>Mehr Gutachten-Aufträge aus Ihrer Region?</h2>
+              <p>Wir melden uns persönlich, beantworten Ihre Fragen und schicken Ihnen danach ein schriftliches Angebot – ohne Verkaufsdruck.</p>
+            </div>
+            <div class="form-shell" data-reveal="scale">
+              <h3>Kostenloses Erstgespräch anfragen</h3>
+              <p>Paket: {paket.title} · {paket.preis} netto</p>
+              <form id="lead-form" novalidate>
+                <input type="hidden" name="paket" value={paket.slug} />
+                <div class="field-grid">
+                  <label><span>Name *</span><input type="text" name="name" required autocomplete="name" /></label>
+                  <label><span>E-Mail-Adresse *</span><input type="email" name="email" required autocomplete="email" /></label>
+                </div>
+                <label><span>Telefonnummer (optional)</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel" /></label>
+                <label><span>Nachricht (optional)</span><textarea name="nachricht" rows="3" maxlength="1000" placeholder="z. B. Büro, Region, bestehende Website"></textarea></label>
+                <label class="privacy">
+                  <input type="checkbox" name="datenschutz" required />
+                  <span>Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. *</span>
+                </label>
+                <button id="lead-submit" type="submit" class="cta">Kostenloses Erstgespräch anfragen</button>
+                <p id="lead-error" class="form-error" role="alert"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <a href="/" aria-label={`${SITE.name} – Startseite`}>
+          <img src="/images/logo.png" alt="Zula Studios" width="367" height="344" loading="lazy" />
+        </a>
+        <div>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href="/referenzen">Referenzen</a>
+          <a href="/impressum">Impressum</a>
+          <a href="/datenschutz">Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+
+    <ConsentBanner />
+  </body>
+</html>
+
+<style>
+  header nav a { color: #44444F; font-size: .84375rem; font-weight: 500; text-decoration: none; transition: color .15s ease; }
+  header nav a:hover { color: #00C45C; }
+  .cta { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; padding: .875rem 1.5rem; border: 0; border-radius: 999px; background: #00F573; color: #1D273D; font-family: inherit; font-size: .875rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; transition: background .15s ease; }
+  .cta:hover { background: #3FF98F; }
+  .cta.is-loading { opacity: .7; pointer-events: none; }
+  .header-cta { min-height: 2.75rem; padding-block: .65rem; }
+
+  /* Hero */
+  .hero h1 { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2.2rem,5.2vw,3.9rem); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: -.035em; }
+  .hero h1 span { color: #00F573; }
+  .hero-copy { max-width: 31rem; margin: 0 0 1.75rem; color: rgba(255,255,255,.8); font-size: 1.0625rem; line-height: 1.65; }
+  .hero-note { margin: 1.25rem 0 0; color: rgba(255,255,255,.58); font-size: .75rem; line-height: 1.55; }
+  .hero .eyebrow { color: #00F573; }
+  .hero-cta { box-shadow: 0 10px 30px -10px rgba(0,245,115,.55); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+  .hero-link { color: #fff; font-size: .875rem; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; }
+  .hero-link:hover { text-decoration-color: #00F573; }
+
+  /* Problem */
+  .problem-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .problem-card { padding: 1.5rem; border: 1px solid #E4E6EB; border-radius: .75rem; background: #fff; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -30px rgba(10,10,12,.35); }
+  .problem-card__icon { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; margin-bottom: 1rem; border-radius: .6rem; background: #ECFDF3; color: #00C45C; }
+  .problem-card h3 { margin: 0 0 .5rem; font-size: 1.0625rem; line-height: 1.35; }
+  .problem-card p { margin: 0; color: #62626E; font-size: .875rem; line-height: 1.6; }
+
+  /* Paket */
+  .package-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 2.5rem; align-items: start; }
+  .included-list { border-top: 1px solid #DCDCE2; }
+  .included-list p { display: grid; grid-template-columns: 4.25rem minmax(0,1fr); gap: 1rem; align-items: center; margin: 0; padding: .9rem 0; border-bottom: 1px solid #DCDCE2; }
+  .included-list img { width: 4.25rem; height: 4.25rem; object-fit: contain; }
+  .included-list p > span { display: flex; flex-direction: column; gap: .2rem; }
+  .included-list b { font-size: .9375rem; line-height: 1.45; }
+  .included-list span { color: #62626E; font-size: .8125rem; line-height: 1.6; }
+
+  .price-card { position: relative; display: flex; flex-direction: column; padding: calc(1.75rem - 1px); border: 2px solid #00C45C; border-radius: .625rem; background: #fff; box-shadow: 0 22px 50px -30px rgba(0,196,92,.6); }
+  .recommendation { align-self: flex-start; margin: 0 0 1.25rem; padding: .45rem .7rem; background: #00F573; color: #1D273D; font-size: .625rem; font-weight: 700; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
+  .price-card h3 { margin: 0 0 .4rem; font-size: 1.25rem; line-height: 1.35; }
+  .price-card__lead { margin: 0 0 1.25rem; color: #62626E; font-size: .875rem; line-height: 1.6; }
+  .price { display: flex; align-items: baseline; gap: .35rem; margin: 0; }
+  .price strong { font-size: clamp(2.4rem,4.4vw,3.25rem); line-height: 1.1; letter-spacing: -.045em; }
+  .price span { color: #62626E; font-size: .8125rem; }
+  .price .price__from { font-size: .9375rem; font-weight: 600; color: #0A0A0C; }
+  .price-sub { margin: .5rem 0 1.25rem; color: #00C45C; font-size: .8125rem; font-weight: 600; line-height: 1.5; }
+  .price-cta { width: 100%; }
+  .price-card ul { display: flex; flex-direction: column; gap: .7rem; margin: 1.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid #E4E4E9; list-style: none; }
+  .price-card li { display: grid; grid-template-columns: 1rem minmax(0,1fr); gap: .6rem; align-items: start; color: #44444F; font-size: .8125rem; line-height: 1.5; }
+  .price-card li :global(svg) { margin-top: .15rem; color: #00C45C; }
+  .price-note { margin: 1.25rem 0 0; color: #777781; font-size: .71875rem; line-height: 1.6; }
+
+  /* Schadensmeldung */
+  .report-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+  .report-steps li { position: relative; padding: 1.75rem 1.5rem 1.5rem; border-radius: .75rem; background: #0A0A0C; color: #fff; overflow: hidden; }
+  .report-steps li::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, #00F573, rgba(0,245,115,0)); }
+  .report-steps__num { display: block; margin-bottom: 1.5rem; color: #00F573; font-size: 2.25rem; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: -.04em; }
+  .report-steps h3 { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.35; }
+  .report-steps p { margin: 0; color: rgba(255,255,255,.72); font-size: .875rem; line-height: 1.6; }
+  .report-hint { display: flex; align-items: center; gap: .5rem; margin: 1.5rem 0 0; color: #62626E; font-size: .8125rem; line-height: 1.6; }
+  .report-hint :global(svg) { flex-shrink: 0; color: #00C45C; }
+
+  /* Referenzen */
+  .section-dark { background: #0A0A0C; color: #fff; }
+  .section-dark .section-intro p { color: rgba(255,255,255,.68); }
+  .section-dark .eyebrow { color: #00F573; }
+  .ref-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .ref-card { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; background: #131317; color: inherit; text-decoration: none; overflow: hidden; transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease; }
+  .ref-card:hover { transform: translateY(-6px); border-color: rgba(0,245,115,.5); }
+  .ref-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: #1C1C22; }
+  .ref-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .ref-card:hover .ref-card__media img { transform: scale(1.04); }
+  .ref-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.35rem 1.35rem 1.5rem; }
+  .ref-card__meta { margin: 0 0 .4rem; color: rgba(255,255,255,.5); font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .ref-card h3 { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.35; }
+  .ref-card__tagline { margin: 0 0 1.25rem; color: rgba(255,255,255,.72); font-size: .84375rem; line-height: 1.6; }
+  .ref-card__metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; margin: auto 0 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.1); }
+  .ref-card__metrics div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+  .ref-card__metrics dd { margin: 0; color: #00F573; font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  .ref-card__metrics dt { color: rgba(255,255,255,.55); font-size: .6875rem; line-height: 1.4; }
+  .ref-card__link { display: inline-flex; align-items: center; gap: .35rem; color: #fff; font-size: .8125rem; font-weight: 600; }
+  .ref-card:hover .ref-card__link { color: #00F573; }
+
+  /* Ablauf */
+  .process-intro { margin-inline: auto; text-align: center; }
+  .process { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .process li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem 1.35rem; border: 1px solid #E4E6EB; border-radius: 1rem; background: #fff; }
+  .process img { width: 6.5rem; height: 6.5rem; object-fit: contain; margin-bottom: .75rem; }
+  .process li > span { color: #00C45C; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+  .process h3 { margin: .35rem 0 .3rem; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .process p { margin: 0; max-width: 16rem; color: #62626E; font-size: .8125rem; line-height: 1.6; }
+  /* Vier Spalten: Linie von Mitte der ersten bis Mitte der letzten Karte */
+  .process[data-progress].lm-row::before,
+  .process[data-progress].lm-row::after { left: 12.5%; right: 12.5%; }
+
+  /* FAQ */
+  .faq-item { border-top: 1px solid #D4D4D9; }
+  .faq-item summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; list-style: none; cursor: pointer; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary span:last-child { color: #00C45C; font-size: 1.25rem; transition: transform .15s ease; }
+  .faq-item[open] summary span:last-child { transform: rotate(45deg); }
+  .faq-item > p { max-width: 36rem; margin: 0; padding: 0 0 1.25rem; color: #62626E; font-size: .875rem; line-height: 1.65; }
+
+  /* Kontakt */
+  .contact-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
+  .contact-layout > div:first-child h2 { max-width: 30rem; margin: 0 0 1rem; color: #0A0A0C; font-size: clamp(1.8rem,4vw,3rem); line-height: 1.15; letter-spacing: -.03em; }
+  .contact-layout > div:first-child > p { max-width: 30rem; margin: 0; color: #62626E; font-size: .9375rem; line-height: 1.65; }
+  .form-shell { padding: 1.75rem; border: 1px solid #E4E6EB; border-top: 4px solid #00F573; border-radius: .625rem; background: #fff; box-shadow: 0 4px 24px rgba(10,10,12,.06); }
+  .form-shell > h3 { margin: 0 0 .3rem; font-size: 1.0625rem; line-height: 1.45; }
+  .form-shell > p { margin: 0 0 1.5rem; color: #88888F; font-size: .75rem; line-height: 1.5; }
+  .form-shell form { display: flex; flex-direction: column; gap: .9rem; }
+  .field-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+  .form-shell label:not(.privacy) { display: flex; flex-direction: column; gap: .4rem; color: #62626E; font-size: .6875rem; font-weight: 600; line-height: 1.45; letter-spacing: .04em; text-transform: uppercase; }
+  .form-shell input:not([type='checkbox']):not([type='hidden']), .form-shell textarea { width: 100%; min-height: 3rem; padding: .75rem .85rem; border: 1px solid #E4E4E9; border-radius: .5rem; background: #F4F5F7; color: #0A0A0C; font-family: inherit; font-size: .875rem; line-height: 1.5; outline: none; resize: vertical; }
+  .form-shell input:focus, .form-shell textarea:focus { border-color: #00C45C; background: #fff; }
+  .form-shell .is-invalid { border-color: #FDA4AF !important; }
+  .privacy { display: flex; align-items: flex-start; gap: .65rem; color: #88888F; font-size: .71875rem; line-height: 1.55; cursor: pointer; }
+  .privacy input { width: 1rem; height: 1rem; margin-top: .1rem; flex-shrink: 0; accent-color: #00C45C; }
+  .privacy a { color: #00C45C; }
+  .form-error { display: none; margin: 0; color: #DC2626; font-size: .75rem; line-height: 1.5; text-align: center; }
+  .form-error.visible { display: block; }
+
+  footer { padding-block: 2.5rem; border-top: 1px solid #E4E6EB; background: #F4F5F7; }
+  footer .container { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  footer img { display: block; width: auto; height: 2rem; filter: invert(1); }
+  footer .container > div { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  footer a { color: #62626E; font-size: .8125rem; text-decoration: none; }
+  footer a:hover { color: #0A0A0C; }
+
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .problem-grid, .report-steps, .ref-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .process { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .package-layout { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 4rem; }
+    .price-card { position: sticky; top: 5.5rem; }
+    .contact-layout { grid-template-columns: minmax(0,1fr) 480px; gap: 4rem; align-items: center; }
+  }
+
+  @media (max-width: 639px) {
+    .hero-cta { width: 100%; }
+    footer .container { align-items: flex-start; flex-direction: column; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const submit = document.getElementById('lead-submit') as HTMLButtonElement | null;
+  const error = document.getElementById('lead-error');
+
+  const showError = (message: string) => {
+    if (!error) return;
+    error.textContent = message;
+    error.classList.add('visible');
+  };
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    error?.classList.remove('visible');
+    let valid = true;
+
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach(field => {
+      field.classList.remove('is-invalid');
+      if (!field.checkValidity()) {
+        field.classList.add('is-invalid');
+        valid = false;
+      }
+    });
+
+    if (!valid) {
+      showError('Bitte füllen Sie alle Pflichtfelder aus und akzeptieren Sie die Datenschutzerklärung.');
+      form.querySelector<HTMLElement>('.is-invalid')?.focus();
+      return;
+    }
+
+    const data: Record<string, string> = {};
+    new FormData(form).forEach((value, key) => { data[key] = value.toString().trim(); });
+    data.datenschutz = 'true';
+    data.paket = 'gutachter-website';
+
+    submit?.classList.add('is-loading');
+    submit?.setAttribute('aria-busy', 'true');
+
+    try {
+      const response = await fetch('/api/projekt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error ?? 'Unbekannter Fehler');
+      const params = new URLSearchParams({ name: data.name ?? '', email: data.email ?? '' });
+      window.location.href = `/danke?${params.toString()}`;
+    } catch (cause) {
+      submit?.classList.remove('is-loading');
+      submit?.removeAttribute('aria-busy');
+      const detail = cause instanceof Error ? cause.message : '';
+      showError(`Die Anfrage konnte nicht gesendet werden${detail ? ` (${detail})` : ''}. Bitte versuchen Sie es erneut oder schreiben Sie uns an hello@zulastudios.com.`);
+    }
+  });
+</script>

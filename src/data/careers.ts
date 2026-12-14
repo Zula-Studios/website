@@ -66,48 +66,6 @@ export const careerJobs: CareerJob[] = [
     leistungHref: '/leistungen/shopify-shop-erstellen',
     leistungLabel: 'Shopify Shop erstellen',
   },
-  {
-    slug: 'individuelle-entwicklung',
-    title: 'Softwareentwickler/in – Individuelle Entwicklung (m/w/d)',
-    cardTitle: 'Individuelle Entwicklung',
-    tag: 'Custom Apps · APIs · Headless',
-    iconName: 'code',
-    teaser:
-      'Backend, APIs und Integrationen — wenn der Standard-Shop an Grenzen stößt.',
-    highlights: [
-      'Laravel, Node oder vergleichbar',
-      'REST, Webhooks, saubere Architektur',
-      'Headless, Astro/React von Vorteil',
-    ],
-    intro:
-      'Du entwickelst maßgeschneiderte Lösungen jenseits des Standard-Shops: Backend-Services, Schnittstellen und Integrationen für anspruchsvolle E-Commerce-Projekte. Du bist die technische Stütze, wenn Kunden mehr brauchen als Theme und App Store.',
-    responsibilities: [
-      'Konzeption und Implementierung von APIs, Webhooks und Middleware zwischen Shopify und Drittsystemen',
-      'Entwicklung und Betreuung von Custom Apps oder Backend-Services (z. B. Laravel, Node)',
-      'Mitwirkung an Architektur-Entscheidungen (Skalierung, Sicherheit, Wartbarkeit)',
-      'Dokumentation für Team und Kunden, Code Reviews',
-      'Enge Zusammenarbeit mit Shopify-fokussierten Rollen im Team',
-    ],
-    requirements: [
-      'Fundierte Erfahrung in mindestens einem Backend- oder Full-Stack-Ökosystem (z. B. Laravel, Node.js)',
-      'Sicherer Umgang mit APIs, Authentifizierung und Fehlerbehandlung',
-      'Eigenverantwortliches Arbeiten in kleinen Teams, klare Kommunikation',
-      'Sehr gute Deutschkenntnisse',
-    ],
-    niceToHave: [
-      'Erfahrung mit Shopify Admin API / App Bridge',
-      'Kenntnisse in Astro, React oder Next.js für Headless-Frontends',
-      'Erfahrung mit ERP, PIM oder Zahlungsanbietern im E-Commerce',
-    ],
-    weOffer: [
-      'Technisch anspruchsvolle Projekte mit klarem Scope und Ownership',
-      'Remote in Deutschland, Abstimmung im Team per Slack/Meet',
-      'Raum für Weiterbildung und Experimente mit neuen Tools',
-      'Flache Hierarchien, direkter Draht zu Gründung & Lead Dev',
-    ],
-    leistungHref: '/leistungen/individuelle-entwicklung',
-    leistungLabel: 'Individuelle Entwicklung',
-  },
 ];
 
 export function getCareerBySlug(slug: string): CareerJob | undefined {

@@ -8,6 +8,7 @@ import { iso, processIcons } from '@/data/visuals';
 import { projekte, PROJEKT_ANZAHL } from '@/data/projekte';
 import { localBusinessSchema, faqPageSchema } from '@/lib/schema';
 import { services, serviceHref } from '@/data/services';
+import { einstiegsPakete, paketHref } from '@/data/pakete';
 
 const faqs = [
   {
@@ -41,28 +42,28 @@ const caseStrip = featuredCases.length >= 3 ? featuredCases : projekte.slice(0, 
 
 const units = [
   {
-    title: 'Shopify',
-    desc: 'Shops, die verkaufen — Custom Themes, Conversion und Launch aus einer Hand.',
+    title: 'Shopify-Shops',
+    desc: 'Shops, die verkaufen — Custom Themes, Apps und Launch aus einer Hand.',
     href: '/leistungen/shopify-shop-erstellen',
     icon: '/images/units/unit-shopify.jpg',
   },
   {
-    title: 'Migration',
-    desc: 'WooCommerce, Magento & Co. zu Shopify — sicher, SEO-neutral, ohne Drama.',
+    title: 'Shopify-Migration',
+    desc: 'Von WooCommerce, Magento oder Shopware zu Shopify — ohne Ranking- und Datenverlust.',
     href: '/leistungen/shopify-migration',
     icon: '/images/units/unit-migration.jpg',
   },
   {
-    title: 'Astro & Web',
-    desc: 'Schnelle Landingpages und Websites mit Astro.js.',
-    href: '/leistungen/landingpages',
-    icon: '/images/units/unit-astro.jpg',
+    title: 'KI-Einführung',
+    desc: 'KI-Beratung, Automatisierung und Schulung — sicher eingerichtet und im Team verankert.',
+    href: '/leistungen/ki-beratung',
+    icon: '/images/units/unit-ki.jpg',
   },
   {
-    title: 'Laravel',
-    desc: 'Custom Apps, CRMs und APIs — wenn Standard-Shops nicht reichen.',
-    href: '/leistungen/individuelle-entwicklung',
-    icon: '/images/units/unit-laravel.jpg',
+    title: 'KI-Chatbots',
+    desc: 'Assistenten für Shop, Website und Support — DSGVO-konform und mit Ihrem Wissen trainiert.',
+    href: '/leistungen/ki-chatbots',
+    icon: '/images/units/unit-automation.jpg',
   },
 ];
 
@@ -79,15 +80,15 @@ const kiServices = services.filter(s => s.category === 'ki');
 
 const pageSchema = [
   localBusinessSchema({
-    serviceType: ['Shopify Development', 'E-Commerce', 'Web Development', 'Laravel Development', 'AI Consulting', 'AI Chatbot Development'],
+    serviceType: ['Shopify Development', 'E-Commerce', 'Shopify Migration', 'AI Consulting', 'AI Chatbot Development'],
   }),
   faqPageSchema(faqs),
 ];
 ---
 
 <BaseLayout
-  title="Shopify Agentur Hamburg – Shops, Migration & KI"
-  description={`Zula Studios ist Ihre Shopify Agentur in Hamburg: Shops, Migrationen, Websites und KI-Einführung für Unternehmen. ${PROJEKT_ANZAHL} Projekte live. Kostenloses Erstgespräch.`}
+  title="Digitalagentur Hamburg für Shopify & KI"
+  description={`Zula Studios ist Ihre Digitalagentur in Hamburg für Shopify und KI: Shopify-Shops, Migrationen, KI-Einführung und KI-Chatbots. ${PROJEKT_ANZAHL} Projekte live. Kostenloses Erstgespräch.`}
   schema={pageSchema}
   darkHero={false}
 >
@@ -95,12 +96,13 @@ const pageSchema = [
   <DarkHero
     title="Wir sind"
     accent="Zula Studios."
-    seo="Shopify Agentur Hamburg"
+    seo="Digitalagentur Hamburg"
     image="/images/heroes/hero-home.png"
     imageWidth={733}
     imageHeight={724}
+    backgroundVideo="/videos/hero-brand"
   >
-    <p>Ihr Partner für Shopify, Web und KI in Hamburg — Shops, Migrationen, Websites und KI-Lösungen, die messbar mehr Umsatz und Zeit bringen.</p>
+    <p>Ihr Partner für Shopify und KI in Hamburg — Shops, Migrationen, KI-Einführung und Chatbots, die messbar mehr Umsatz und Zeit bringen.</p>
     <div class="hero-actions">
       <a href="/projekt-starten" class="btn btn-primary py-3.5 px-8 text-[14px] uppercase tracking-[0.06em]">Angebot anfordern</a>
       <a href="/referenzen" class="btn btn-ghost py-3.5 px-7 text-[14px] uppercase tracking-[0.06em]">Cases ansehen</a>
@@ -137,12 +139,12 @@ const pageSchema = [
     <div class="container">
       <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-start">
         <div data-reveal>
-          <SectionLabel tone="emerald" class="mb-4">Shopify Agentur Hamburg</SectionLabel>
+          <SectionLabel tone="emerald" class="mb-4">Digitalagentur Hamburg</SectionLabel>
           <h2 class="font-bold text-[#0A0A0C] tracking-[-0.03em] mb-5" style="font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.05;">
             Technik, Design und Conversion — aus einer Hand.
           </h2>
           <p class="text-[#62626E] text-base lg:text-lg leading-relaxed mb-4 max-w-xl">
-            Bei Zula Studios sitzen Shop-Entwicklung, Astro-Frontends und Laravel-Backends im selben Team. Kein Agentur-Pingpong — klare Verantwortung und messbare Outcomes.
+            Bei Zula Studios sitzen Shopify-Entwicklung und KI-Integration im selben Team. Kein Agentur-Pingpong — klare Verantwortung und messbare Outcomes.
           </p>
           <p class="text-[#88888F] text-[15px] leading-relaxed max-w-xl mb-8">
             Für Marken in Hamburg und remote in ganz Deutschland.
@@ -175,10 +177,10 @@ const pageSchema = [
           class="font-extrabold italic uppercase text-[#0A0A0C] tracking-[-0.03em]"
           style="font-size: clamp(1.85rem, 4.5vw, 3.25rem); line-height: 1.05;"
         >
-          Vier Disziplinen.<br class="sm:hidden" /> Ein Studio.
+          Shopify &amp; KI.<br class="sm:hidden" /> Ein Studio.
         </h2>
         <p class="mt-4 text-[#62626E] text-[15px] max-w-lg mx-auto leading-relaxed">
-          Shopify, Migration, Astro und Laravel — alles aus einem Team in Hamburg.
+          Spezialisiert auf Shopify und KI — alles aus einem Team in Hamburg.
         </p>
       </div>
 
@@ -269,6 +271,33 @@ const pageSchema = [
     </div>
   </section>
 
+  <!-- PAKETE -->
+  <section class="py-20 lg:py-24 bg-white border-b border-[#E4E6EB]">
+    <div class="container">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10" data-reveal>
+        <div class="max-w-xl">
+          <SectionLabel tone="emerald" class="mb-3">Einstieg zum Festpreis</SectionLabel>
+          <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em]" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1;">
+            Klein starten, schnell Ergebnisse sehen.
+          </h2>
+        </div>
+        <a href="/pakete" class="btn btn-outline text-[13px] uppercase tracking-[0.05em] self-start lg:self-auto">Alle Pakete</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {einstiegsPakete.map((p, i) => (
+          <a href={paketHref(p)} class="group flex flex-col rounded-2xl border border-[#E4E6EB] bg-[#FAFAF8] p-6 hover:border-[#00F573]/60 transition-colors" data-reveal data-delay={String(i + 1)}>
+            <IsoIcon src={p.image} size="sm" />
+            <h3 class="mt-4 font-bold text-[#0C0C0F] text-lg tracking-[-0.02em] group-hover:text-[#00C45C] transition-colors">{p.title}</h3>
+            <p class="mt-1 text-[14px] text-[#62626E] leading-relaxed">{p.kurz}</p>
+            <p class="mt-4 font-extrabold text-[#0A0A0C] text-2xl tracking-[-0.03em]">{p.preis} <span class="text-[12px] font-medium text-[#88888F]">netto</span></p>
+            <p class="mt-3 text-[13px] text-[#44444F] leading-snug">{p.ergebnis}</p>
+            <span class="mt-5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#00C45C]">{p.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- CASES -->
   <section class="py-20 lg:py-28 bg-white">
     <div class="container">
@@ -325,7 +354,7 @@ const pageSchema = [
             Kein Agentur-Bingo.<br/>Nur Ergebnisse.
           </h2>
           <p class="text-[#62626E] leading-relaxed text-base lg:text-lg mb-8 max-w-sm">
-            Transparent, pünktlich, unternehmerisch. Kleines Kernteam — tiefe Shopify- und Astro-Expertise ohne Overhead.
+            Transparent, pünktlich, unternehmerisch. Kleines Kernteam — tiefe Shopify- und KI-Expertise ohne Overhead.
           </p>
           <a href="/ueber-uns" class="btn btn-outline inline-flex uppercase tracking-[0.04em] text-[13px]">Über uns</a>
         </div>
@@ -334,7 +363,7 @@ const pageSchema = [
           {[
             { icon: iso.target, title: 'Ergebnisorientiert', desc: 'Jede Entscheidung zielt auf Conversion, Leads und Umsatz.' },
             { icon: iso.plan, title: 'Transparent', desc: 'Keine versteckten Kosten. Klare Kommunikation, immer.' },
-            { icon: iso.code, title: 'Technisch tief', desc: 'Shopify, Astro, Laravel — APIs, Themes, Integrationen.' },
+            { icon: iso.code, title: 'Technisch tief', desc: 'Shopify-Themes, Apps, KI-Integrationen und Automatisierungen.' },
             { icon: iso.talk, title: 'Partnerschaftlich', desc: 'Wir denken mit, hinterfragen und empfehlen ehrlich.' },
           ].map((item, i) => (
             <div class="p-6 rounded-2xl border border-[#E4E6EB] bg-white hover:border-[#00F573]/40 transition-all" data-reveal data-delay={String(i + 1)}>
@@ -412,7 +441,7 @@ const pageSchema = [
       <div>
         <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#00C45C] mb-2">Karriere</p>
         <h2 class="font-bold text-[#0A0A0C] text-xl lg:text-2xl tracking-[-0.02em] mb-1">Wir suchen — du findest.</h2>
-        <p class="text-[#88888F] text-[14px]">Shopify, Astro & Laravel — remote-first, Basis Hamburg.</p>
+        <p class="text-[#88888F] text-[14px]">Shopify & KI — remote-first, Basis Hamburg.</p>
       </div>
       <a href="/karriere" class="btn btn-primary shrink-0 uppercase tracking-[0.04em] text-[13px]">Offene Stellen</a>
     </div>

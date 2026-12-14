@@ -10,7 +10,7 @@ const contactPageSchema = {
   '@type': 'ContactPage',
   name: 'Kontakt – Zula Studios Hamburg',
   description:
-    'Kontakt zur Shopify Agentur Zula Studios in Hamburg: Telefon, E-Mail und Formular.',
+    'Kontakt zur Digitalagentur Zula Studios in Hamburg: Telefon, E-Mail und Formular.',
   url: `${SITE.url}/kontakt`,
   mainEntity: { '@id': `${SITE.url}/#localservice` },
 };
@@ -19,8 +19,8 @@ const schema = [contactPageSchema, localBusinessSchema()];
 ---
 
 <BaseLayout
-  title="Kontakt Shopify Agentur Hamburg"
-  description="Kontakt zur Shopify Agentur Zula Studios in Hamburg: hello@zulastudios.com, +49 176 34 44 74 85 oder Formular – Antwort innerhalb von 24 Stunden."
+  title="Kontakt – Digitalagentur Hamburg"
+  description="Kontakt zur Digitalagentur Zula Studios in Hamburg: hello@zulastudios.com, +49 176 34 44 74 85 oder Formular – Antwort innerhalb von 24 Stunden."
   schema={schema}
   darkHero={false}
   breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Kontakt', url: '/kontakt' }]}

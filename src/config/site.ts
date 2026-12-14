@@ -3,9 +3,9 @@ import { services, serviceHref, serviceNavLabel } from '../data/services';
 export const SITE = {
   name: 'Zula Studios',
   // ≤ 60 chars total when used in default title: "Zula Studios – {tagline}"
-  tagline: 'Shopify Agentur Hamburg',
+  tagline: 'Digitalagentur Hamburg',
   description:
-    'Shopify- und KI-Agentur in Hamburg: Shops, Migrationen, Websites, individuelle Entwicklung und KI-Einführung für Unternehmen. Kostenloses Erstgespräch.',
+    'Digitalagentur in Hamburg für Shopify und KI: Shopify-Shops, Migrationen, KI-Einführung, Automatisierung und KI-Chatbots. Kostenloses Erstgespräch.',
   url: 'https://zulastudios.com',
   email: 'hello@zulastudios.com',
   phone: '+49 (0) 176 34 44 74 85',

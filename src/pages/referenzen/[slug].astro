@@ -18,11 +18,7 @@ const currentIndex = projekte.findIndex(x => x.slug === p.slug);
 const prevProjekt = projekte[(currentIndex - 1 + projekte.length) % projekte.length];
 const nextProjekt = projekte[(currentIndex + 1) % projekte.length];
 
-const leadTech = p.techStack[0];
-const serviceNamesTech = p.service.toLowerCase().includes(leadTech.toLowerCase().split(' ')[0]);
-const pageTitle = serviceNamesTech
-  ? `${p.client} – ${p.service}`
-  : `${p.client} – ${leadTech}: ${p.service}`;
+const pageTitle = `${p.client} – ${p.service}`;
 const pageDescription = p.seoDescription;
 const pageUrl = `${SITE.url}/referenzen/${p.slug}`;
 const datePublished = `${p.jahr}-06-01`;
@@ -37,7 +33,7 @@ const articleSchema = {
   datePublished,
   dateModified: datePublished,
   inLanguage: 'de-DE',
-  keywords: [...p.techStack, ...p.tags, 'Hamburg', SITE.name].join(', '),
+  keywords: [...p.schwerpunkte, ...p.tags, 'Hamburg', SITE.name].join(', '),
   author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   publisher: {
     '@type': 'Organization',
@@ -52,20 +48,6 @@ const articleSchema = {
   about: { '@type': 'Organization', name: p.client, ...(p.url ? { url: p.url } : {}) },
 };
 
-const techSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: `Tech-Stack für ${p.client}`,
-  description: `${SITE.name} in ${SITE.address.city} hat ${p.client} mit ${p.techStack.join(', ')} umgesetzt.`,
-  numberOfItems: p.techDetails.length,
-  itemListElement: p.techDetails.map((item, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: item.name,
-    description: item.text,
-  })),
-};
-
 const creativeWorkSchema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -73,7 +55,7 @@ const creativeWorkSchema = {
   description: p.seoDescription,
   creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   dateCreated: p.jahr,
-  keywords: p.techStack,
+  keywords: p.schwerpunkte,
   inLanguage: 'de-DE',
   locationCreated: {
     '@type': 'Place',
@@ -90,7 +72,7 @@ const creativeWorkSchema = {
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  schema={[articleSchema, creativeWorkSchema, techSchema]}
+  schema={[articleSchema, creativeWorkSchema]}
   darkHero={false}
   breadcrumbs={[
     { name: 'Startseite', url: '/' },
@@ -212,27 +194,15 @@ const creativeWorkSchema = {
       </ol>
 
       <h2 class="m-0 mt-14 font-extrabold italic uppercase text-[#0A0A0C] tracking-[-0.03em]" style="font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1;">
-        Tech-Stack
+        Schwerpunkte
       </h2>
-      <p class="mt-4 mb-0 max-w-3xl text-[16px] text-[#44444F] leading-relaxed">
-        {SITE.name} in {SITE.address.city} hat für {p.client} ({p.industry}) diesen Stack eingesetzt: {p.techStack.join(', ')}.
-        Jede Technik hat im Projekt eine konkrete Aufgabe.
-      </p>
       <ul class="m-0 mt-6 p-0 list-none flex flex-wrap gap-2">
-        {p.techStack.map(tech => (
+        {p.schwerpunkte.map(item => (
           <li class="inline-flex items-center rounded-full border border-[#E4E6EB] bg-[#F4F5F7] px-4 py-2 text-[13.5px] font-semibold text-[#0A0A0C]">
-            {tech}
+            {item}
           </li>
         ))}
       </ul>
-      <dl class="m-0 mt-6 grid grid-cols-1 lg:grid-cols-2 gap-3">
-        {p.techDetails.map(item => (
-          <div class="rounded-2xl border border-[#E4E6EB] bg-[#FAFAF8] px-5 py-5">
-            <dt class="m-0 font-extrabold italic uppercase text-[#0A0A0C] tracking-[-0.02em] text-lg">{item.name}</dt>
-            <dd class="m-0 mt-2 text-[14.5px] text-[#44444F] leading-relaxed">{item.text}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 

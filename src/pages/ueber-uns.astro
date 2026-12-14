@@ -13,7 +13,7 @@ const aboutPageSchema = {
   '@type': 'AboutPage',
   name: 'Über uns – Zula Studios Hamburg',
   description:
-    'Shopify-Experten aus Hamburg: Team, Werte und Geschichte von Zula Studios — E-Commerce, Web und individuelle Entwicklung.',
+    'Digitalagentur aus Hamburg: Team, Werte und Geschichte von Zula Studios — spezialisiert auf Shopify und KI.',
   url: `${SITE.url}/ueber-uns`,
   mainEntity: { '@id': `${SITE.url}/#localservice` },
 };
@@ -27,7 +27,7 @@ const founderSchema = {
   worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   url: `${SITE.url}/ueber-uns`,
   description: `Softwareentwickler seit ${SITE.developingSince}, Gründer von ${SITE.name} (${SITE.founded}).`,
-  knowsAbout: ['Shopify', 'E-Commerce', 'Web Development', 'Laravel', 'Astro.js', 'KI-Integration'],
+  knowsAbout: ['Shopify', 'E-Commerce', 'Shopify-Migration', 'KI-Beratung', 'KI-Integration', 'Prozessautomatisierung'],
 };
 
 const schema = [aboutPageSchema, founderSchema, localBusinessSchema()];
@@ -36,7 +36,7 @@ const team = [
   {
     name: 'Serdar Sahbazoglu',
     role: 'Gründer & Lead Developer',
-    bio: `Entwickelt seit ${SITE.developingSince} professionell Software, Shopify-Experte seit 2018 und ${SITE.founded} Gründer von Zula Studios. Spezialisiert auf Custom Apps, komplexe Migrationen und KI-Integration.`,
+    bio: `Entwickelt seit ${SITE.developingSince} professionell Software, Shopify-Experte seit 2018 und ${SITE.founded} Gründer von Zula Studios. Spezialisiert auf Shopify, komplexe Migrationen und KI-Integration.`,
     initials: 'SS',
     photo: '/images/team/serdar-sahbazoglu.png',
   },
@@ -65,21 +65,21 @@ const stats = [
 ---
 
 <BaseLayout
-  title="Über uns – Shopify-Experten aus Hamburg"
-  description={`Zula Studios: Shopify- und KI-Agentur aus Hamburg, gegründet ${SITE.founded}, mit ${YEARS_EXPERIENCE} Jahren Entwicklungserfahrung. Team, Werte und Arbeitsweise.`}
+  title="Über uns – Digitalagentur aus Hamburg"
+  description={`Zula Studios: Digitalagentur aus Hamburg, gegründet ${SITE.founded}, mit ${YEARS_EXPERIENCE} Jahren Entwicklungserfahrung. Team, Werte und Arbeitsweise.`}
   schema={schema}
   darkHero={false}
   breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Über uns', url: '/ueber-uns' }]}
 >
   <DarkHero
-    title="Shopify-Experten"
+    title="Digitale Lösungen"
     accent="aus Hamburg."
     image="/images/heroes/hero-about.png"
     imageWidth={546}
     imageHeight={579}
     crumbs={[{ label: 'Startseite', href: '/' }, { label: 'Über uns' }]}
   >
-    <p>Ein Studio für Shops, Websites und individuelle Entwicklung — direkt, technisch tief und aus Hamburg.</p>
+    <p>Ein Studio für Shopify und KI — direkt, technisch tief und aus Hamburg.</p>
   </DarkHero>
 
   <!-- Story -->
@@ -95,8 +95,8 @@ const stats = [
             <p>Zu viele gute Produkte scheitern an schlechten Online-Shops. Händler kämpften mit langsamen WooCommerce-Installationen, unintuitivem Design und Dienstleistern, die mehr versprachen als sie lieferten.</p>
             <p>{SITE.founded} gründete Serdar Sahbazoglu nach über zehn Jahren als Entwickler Zula Studios in Hamburg — mit einem klaren Versprechen: Transparente Entwicklung, messbare Ergebnisse und ein Partner, der unternehmerisch mitdenkt.</p>
             <p>
-              Heute begleiten wir Marken und Mittelständler — von Shopify-Shops und Migrationen über Branchen-Websites für
-              KFZ, Gebäudereinigung und Beauty B2B bis zu performanten Astro-Landingpages. Einen Einblick in abgeschlossene
+              Heute begleiten wir Marken und Mittelständler bei zwei Themen: Shopify — vom neuen Shop bis zur Migration — und
+              KI — von der Einführung im Team bis zu Automatisierungen und Chatbots. Einen Einblick in abgeschlossene
               Arbeiten finden Sie in unseren{' '}
               <a href="/referenzen" class="text-accent-600 font-medium hover:underline">Referenzen</a>.
             </p>

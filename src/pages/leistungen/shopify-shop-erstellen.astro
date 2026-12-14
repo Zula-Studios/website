@@ -11,7 +11,7 @@ import { iso, processIcons } from '@/data/visuals';
 const pageUrl = `${SITE.url}/leistungen/shopify-shop-erstellen`;
 
 const caseTeasers = [...projekte]
-  .filter(p => p.serviceType === 'shop' || p.techStack.some(t => t.includes('Shopify')))
+  .filter(p => p.serviceType === 'shop' || p.schwerpunkte.some(t => t.includes('Shopify')))
   .sort((a, b) => Number(b.featured) - Number(a.featured))
   .slice(0, 2);
 

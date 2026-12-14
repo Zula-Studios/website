@@ -8,9 +8,9 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Referenzen – Shopify & Webprojekte Hamburg | Zula Studios',
+    name: 'Referenzen – Shopify, KI & Digitalprojekte Hamburg | Zula Studios',
     description:
-      'Case Studies von Zula Studios Hamburg: Shopify Shops, Astro-Websites, Migrationen und Laravel-Entwicklungen.',
+      'Case Studies von Zula Studios Hamburg: Shopify-Shops, Migrationen, Websites und digitalisierte Prozesse mit messbarem Ergebnis.',
     url: `${SITE.url}/referenzen`,
     about: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     provider: {
@@ -48,12 +48,12 @@ const filters: { key: ServiceType | 'all'; label: string }[] = [
   { key: 'entwicklung', label: 'Entwicklung' },
 ];
 
-const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10);
+const techFilters = [...new Set(projekte.flatMap(p => p.schwerpunkte))].slice(0, 10);
 ---
 
 <BaseLayout
-  title="Referenzen Hamburg – Shopify, Astro & Laravel Cases"
-  description="Echte Projekte der Shopify Agentur Zula Studios in Hamburg: Shops, Websites, Migrationen und Laravel-Systeme. Cases mit Tech-Stack und Ergebnis."
+  title="Referenzen Hamburg – Shopify & Digitalprojekte mit Ergebnis"
+  description="Echte Projekte der Digitalagentur Zula Studios aus Hamburg: Shopify-Shops, Websites, Migrationen und automatisierte Prozesse. Cases mit Ausgangslage und Ergebnis."
   schema={schema}
   breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Referenzen', url: '/referenzen' }]}
   darkHero={false}
@@ -67,7 +67,7 @@ const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10
     imageHeight={776}
     crumbs={[{ label: 'Startseite', href: '/' }, { label: 'Cases' }]}
   >
-    <p>Shopify, Astro und Laravel — ausgewählte Projekte mit Tech-Stack, Leistungen und Outcome.</p>
+    <p>Shopify, Websites und digitalisierte Prozesse — ausgewählte Projekte mit Ausgangslage, Leistungen und Ergebnis.</p>
   </DarkHero>
 
   <section id="projekte" class="bg-white pb-20 lg:pb-28 scroll-mt-20 pt-8 lg:pt-10">
@@ -89,7 +89,7 @@ const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10
       </div>
 
       <div class="mb-10 lg:mb-12">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#AEAEB5] mb-3">Tech-Stack</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#AEAEB5] mb-3">Schwerpunkte</p>
         <div class="flex flex-wrap gap-2" id="tech-tabs">
           <button
             type="button"
@@ -117,7 +117,7 @@ const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10
           <li
             class="project-card"
             data-service={p.serviceType}
-            data-tech={p.techStack.join('|')}
+            data-tech={p.schwerpunkte.join('|')}
           >
             <a
               href={`/referenzen/${p.slug}`}
@@ -163,7 +163,7 @@ const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10
                 </p>
 
                 <div class="flex flex-wrap gap-1.5 mt-auto">
-                  {p.techStack.slice(0, 5).map(t => (
+                  {p.schwerpunkte.slice(0, 5).map(t => (
                     <span class="text-[10px] font-semibold text-[#62626E] px-2 py-0.5 rounded-md border border-[#E4E6EB] bg-[#F4F5F7]">
                       {t}
                     </span>
@@ -192,7 +192,7 @@ const techFilters = [...new Set(projekte.flatMap(p => p.techStack))].slice(0, 10
     <div class="container max-w-2xl text-center">
       <h2 class="font-bold text-[#0A0A0C] text-xl lg:text-2xl tracking-[-0.02em] mb-2">Ähnliches Projekt geplant?</h2>
       <p class="text-[#88888F] text-[14px] mb-7">
-        Kostenloses Erstgespräch — Shopify Agentur Hamburg oder remote in DE.
+        Kostenloses Erstgespräch — in Hamburg oder remote in ganz Deutschland.
       </p>
       <a href="/projekt-starten" class="btn btn-primary inline-flex uppercase tracking-[0.05em] text-[13px]">
         Angebot anfordern

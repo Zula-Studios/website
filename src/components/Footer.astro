@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
         </a>
 
         <p class="text-sm leading-relaxed mb-5 max-w-xs text-[#62626E]">
-          Shopify Agentur aus Hamburg — Shops, Migrationen, Astro-Websites und individuelle Entwicklung mit Laravel. Für Unternehmen in Hamburg und bundesweit.
+          Digitalagentur aus Hamburg für Shopify und KI — Shops, Migrationen, KI-Einführung und KI-Chatbots. Für Unternehmen in Hamburg und bundesweit.
         </p>
 
         <p class="text-[13px] leading-relaxed mb-5">
@@ -94,9 +94,8 @@ const year = new Date().getFullYear();
           {services.map(s => (
             <li><a href={serviceHref(s)} class="hover:text-[#00C45C] transition-colors">{serviceFooterLabel(s)}</a></li>
           ))}
-          <li><a href="/webseite-barbershops" class="hover:text-[#00C45C] transition-colors">Webseite für Barbershops</a></li>
-          <li><a href="/barbershop-webseite" class="hover:text-[#00C45C] transition-colors">Barbershop-Pakete & Preise</a></li>
-          <li><a href="/gebaeudereinigung" class="hover:text-[#00C45C] transition-colors">Webseite für Gebäudereinigung</a></li>
+          <li><a href="/pakete" class="hover:text-[#00C45C] transition-colors">Pakete & Festpreise</a></li>
+          <li><a href="/pakete#branchen" class="hover:text-[#00C45C] transition-colors">Branchenpakete</a></li>
           <li><a href="/leistungen" class="hover:text-[#00C45C] transition-colors">Alle Leistungen</a></li>
         </ul>
       </nav>
@@ -122,7 +121,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-6 text-[12.5px] text-[#9898A0]">
-      <p>© {year} {SITE.name} – Shopify Agentur Hamburg. Alle Rechte vorbehalten.</p>
+      <p>© {year} {SITE.name} – Digitalagentur Hamburg. Alle Rechte vorbehalten.</p>
       <div class="flex items-center gap-5">
         <a href="/datenschutz" class="hover:text-[#00C45C] transition-colors">Datenschutz</a>
         <a href="/impressum" class="hover:text-[#00C45C] transition-colors">Impressum</a>

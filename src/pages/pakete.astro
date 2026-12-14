@@ -1,0 +1,222 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionLabel from '@/components/SectionLabel.astro';
+import DarkHero from '@/components/DarkHero.astro';
+import IsoIcon from '@/components/IsoIcon.astro';
+import PaketCard from '@/components/PaketCard.astro';
+import { SITE } from '@/config/site';
+import { einstiegsPakete, betreuungsPakete, branchenPakete, paketHref, type Paket } from '@/data/pakete';
+import { faqPageSchema } from '@/lib/schema';
+
+export const prerender = true;
+
+const pageUrl = `${SITE.url}/pakete`;
+
+const offerSchema = (p: Paket) => ({
+  '@type': 'Offer',
+  name: p.title,
+  description: p.desc,
+  url: `${SITE.url}${paketHref(p)}`,
+  seller: { '@id': `${SITE.url}/#organization` },
+  areaServed: 'DE',
+  ...(p.preisWert
+    ? p.monatlich
+      ? {
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: p.preisWert,
+            priceCurrency: 'EUR',
+            unitCode: 'MON',
+            valueAddedTaxIncluded: false,
+          },
+        }
+      : {
+          price: p.preisWert,
+          priceCurrency: 'EUR',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            price: p.preisWert,
+            priceCurrency: 'EUR',
+            valueAddedTaxIncluded: false,
+          },
+        }
+    : {}),
+});
+
+const faqs = [
+  {
+    q: 'Sind die Preise netto?',
+    a: 'Ja, alle Preise verstehen sich zzgl. gesetzlicher Mehrwertsteuer. Sie erhalten vor dem Start ein schriftliches Angebot mit dem Festpreis.',
+  },
+  {
+    q: 'Gilt der KI-Workshop als Schulung nach EU AI Act?',
+    a: 'Seit Februar 2025 müssen Unternehmen, die KI einsetzen, für ausreichende KI-Kompetenz ihrer Mitarbeitenden sorgen (Art. 4 EU AI Act). Der Workshop deckt Grundlagen, Risiken und sicheren Einsatz ab; alle Teilnehmenden erhalten einen Schulungsnachweis für Ihre Dokumentation.',
+  },
+  {
+    q: 'Arbeitet ihr nur in Hamburg?',
+    a: 'Workshops führen wir gern vor Ort in Hamburg und Umgebung durch. Quick-Check, Audit und Branchenpakete setzen wir für Unternehmen in ganz Deutschland remote um.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    '@id': `${pageUrl}#katalog`,
+    name: 'Festpreis-Pakete – Zula Studios Hamburg',
+    url: pageUrl,
+    provider: { '@id': `${SITE.url}/#organization` },
+    itemListElement: [
+      {
+        '@type': 'OfferCatalog',
+        name: 'Einstiegspakete Shopify & KI',
+        itemListElement: einstiegsPakete.map(offerSchema),
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Betreuung & Automatisierung',
+        itemListElement: betreuungsPakete.map(offerSchema),
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Branchenpakete',
+        itemListElement: branchenPakete.map(offerSchema),
+      },
+    ],
+  },
+  faqPageSchema(faqs),
+];
+
+const preisZusatz = (p: Paket) => (p.preisWert ? (p.monatlich ? 'netto' : 'Festpreis, netto') : 'nach Erstgespräch');
+---
+
+<BaseLayout
+  title="Pakete & Festpreise – KI-Workshop, KI-Check, Shopify-Audit"
+  description="Festpreis-Pakete von Zula Studios Hamburg: KI-Quick-Check, KI-Workshop nach EU AI Act, Shopify-Audit, GEO-Check für ChatGPT, Shopify-Care ab 149 €/Monat und Website-Pakete für Branchen."
+  schema={schema}
+  darkHero={false}
+  breadcrumbs={[{ name: 'Startseite', url: '/' }, { name: 'Pakete', url: '/pakete' }]}
+>
+  <DarkHero
+    title="Pakete"
+    accent="zum Festpreis."
+    image="/images/heroes/hero-services.png"
+    imageWidth={760}
+    imageHeight={700}
+    seo="Festpreis-Pakete für Shopify und KI aus Hamburg. "
+    crumbs={[{ label: 'Startseite', href: '/' }, { label: 'Pakete' }]}
+  >
+    <p>Klein anfangen, schnell Ergebnisse sehen: Einstiegspakete für Shopify und KI mit festem Preis — dazu fertige Website-Pakete für ausgewählte Branchen.</p>
+    <div class="hero-actions">
+      <a href="#einstieg" class="btn btn-primary text-[13px] uppercase tracking-[0.05em]">Pakete ansehen</a>
+    </div>
+  </DarkHero>
+
+  <!-- Einstiegspakete -->
+  <section id="einstieg" class="py-20 lg:py-24 bg-white scroll-mt-20">
+    <div class="container">
+      <div class="mb-10 lg:mb-12 max-w-2xl" data-reveal>
+        <SectionLabel tone="emerald" class="mb-3">Einstieg</SectionLabel>
+        <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] mb-3" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1;">
+          Shopify & KI zum Festpreis
+        </h2>
+        <p class="text-[#62626E] text-base leading-relaxed">
+          Der schnellste Weg, uns kennenzulernen: ein klar umrissenes Paket mit festem Preis und greifbarem Ergebnis.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        {einstiegsPakete.map((p, i) => (
+          <PaketCard p={p} i={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Betreuung -->
+  <section id="betreuung" class="py-20 lg:py-24 bg-white border-t border-[#E4E6EB] scroll-mt-20">
+    <div class="container">
+      <div class="mb-10 lg:mb-12 max-w-2xl" data-reveal>
+        <SectionLabel tone="emerald" class="mb-3">Betreuung & Automatisierung</SectionLabel>
+        <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] mb-3" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1;">
+          Nach dem Launch geht es weiter
+        </h2>
+        <p class="text-[#62626E] text-base leading-relaxed">
+          Laufende Betreuung für Ihren Shop und Automatisierungen, die jede Woche Zeit sparen.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
+        {betreuungsPakete.map((p, i) => (
+          <PaketCard p={p} i={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Branchenpakete -->
+  <section id="branchen" class="py-20 lg:py-24 bg-[#F4F5F7] border-t border-[#E4E6EB] scroll-mt-20">
+    <div class="container">
+      <div class="mb-10 lg:mb-12 max-w-2xl" data-reveal>
+        <SectionLabel tone="emerald" class="mb-3">Branchenpakete</SectionLabel>
+        <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] mb-3" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1;">
+          Fertige Websites für Ihre Branche
+        </h2>
+        <p class="text-[#62626E] text-base leading-relaxed">
+          Erprobte Website-Pakete, zugeschnitten auf die Abläufe Ihrer Branche — schnell online und mit planbaren Kosten.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        {branchenPakete.map((p, i) => (
+          <article id={p.slug} class="flex flex-col rounded-2xl border border-[#E4E6EB] bg-white p-6 lg:p-7 hover:border-[#00F573]/60 transition-colors scroll-mt-24" data-reveal data-delay={String(i + 1)}>
+            <IsoIcon src={p.image} />
+            <h3 class="mt-5 font-bold text-[#0C0C0F] text-xl tracking-[-0.02em]">{p.title}</h3>
+            <p class="mt-1 text-[14px] font-semibold text-[#00C45C]">{p.kurz}</p>
+            <p class="mt-4 flex items-baseline gap-2 flex-wrap">
+              <span class="font-extrabold text-[#0A0A0C] text-2xl tracking-[-0.03em]">{p.preis}</span>
+              <span class="text-[12px] text-[#88888F]">{preisZusatz(p)}</span>
+            </p>
+            <p class="mt-4 text-[#62626E] text-[14.5px] leading-relaxed">{p.desc}</p>
+            <ul class="mt-5 space-y-2 mb-6">
+              {p.umfang.map(u => (
+                <li class="flex items-start gap-2.5 text-[14px] text-[#44444F]">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-accent-500 shrink-0 mt-1"><path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {u}
+                </li>
+              ))}
+            </ul>
+            <a href={paketHref(p)} class="btn btn-primary mt-auto justify-center">{p.cta}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 lg:py-24 bg-white border-t border-[#E4E6EB]">
+    <div class="container max-w-3xl">
+      <SectionLabel tone="emerald" class="mb-3">FAQ</SectionLabel>
+      <h2 class="font-bold text-[#0C0C0F] tracking-[-0.03em] mb-8 text-3xl">Häufige Fragen zu den Paketen</h2>
+      <div class="divide-y divide-[#E4E6EB] border-y border-[#E4E6EB]">
+        {faqs.map(f => (
+          <details class="group py-5">
+            <summary class="cursor-pointer list-none flex justify-between gap-4 font-semibold text-[#0A0A0C] text-[16px]">
+              {f.q}
+              <span class="text-[#00C45C] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-[#62626E] text-[15px] leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-[#F4F5F7] border-t border-[#E4E6EB]">
+    <div class="container relative z-10 text-center max-w-xl mx-auto" data-reveal>
+      <h2 class="font-bold text-[#0A0A0C] tracking-[-0.03em] text-3xl mb-4">Nicht sicher, welches Paket passt?</h2>
+      <p class="text-[#62626E] mb-8">Im kostenlosen Erstgespräch finden wir in 30 Minuten den richtigen Einstieg.</p>
+      <a href="/projekt-starten" class="btn btn-primary py-3.5 px-8 text-[14px] uppercase tracking-[0.06em]">Kostenloses Erstgespräch</a>
+    </div>
+  </section>
+</BaseLayout>

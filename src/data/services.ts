@@ -16,7 +16,7 @@ import { iso } from './visuals';
  *   Detailseite, Sitemap), bis sie live gehen soll.
  */
 
-export type ServiceCategoryId = 'web' | 'ki';
+export type ServiceCategoryId = 'shopify' | 'ki';
 
 export interface ServiceCategory {
   id: ServiceCategoryId;
@@ -29,14 +29,14 @@ export interface ServiceCategory {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: 'web',
-    label: 'Web & E-Commerce',
-    title: 'Web & E-Commerce',
-    desc: 'Shopify-Shops, Migrationen, Astro-Websites und individuelle Entwicklung.',
+    id: 'shopify',
+    label: 'Shopify',
+    title: 'Shopify',
+    desc: 'Neue Shopify-Shops und sichere Migrationen von WooCommerce, Magento, Shopware & Co.',
   },
   {
     id: 'ki',
-    label: 'KI & Automatisierung',
+    label: 'KI',
     title: 'KI & Automatisierung',
     desc: 'KI-Beratung, Einführung und Assistenten, die Abläufe beschleunigen — integriert in Ihren Shop, Ihre Website und Ihre Tools.',
   },
@@ -99,7 +99,7 @@ export const allServices: Service[] = [
   // ── Web & E-Commerce ──────────────────────────────────────────────
   {
     slug: 'shopify-shop-erstellen',
-    category: 'web',
+    category: 'shopify',
     title: 'Shopify Shop erstellen',
     desc: 'Von der Konzeption über das Custom Theme bis zum Launch. Performante Shops, die konvertieren.',
     image: iso.shopify,
@@ -108,31 +108,72 @@ export const allServices: Service[] = [
   },
   {
     slug: 'shopify-migration',
-    category: 'web',
+    category: 'shopify',
     title: 'Shopify Migration',
     desc: 'Sicher & datenverlustfrei von WooCommerce, Magento, OXID, Shopware und anderen Systemen zu Shopify.',
     image: iso.migration,
     cta: 'Migration starten',
     features: ['Datenmigration (Produkte, Kunden, Bestellungen)', 'SEO URL-Redirects', 'Zero-Downtime Ansatz', 'QA & Testing', 'Post-Launch Support'],
   },
+
   {
-    slug: 'landingpages',
-    category: 'web',
-    title: 'Landingpages',
-    desc: 'Conversion-starke Landingpages mit Astro.js — schnell, mobil optimiert und perfekt für Ads, Produkt-Launches und Lead-Kampagnen.',
-    image: iso.landing,
-    cta: 'Landingpage anfragen',
-    features: ['Astro.js Performance', 'Conversion-Design', 'Formulare & Lead-Capture', 'GA4 & Meta Pixel', 'Core Web Vitals optimiert', 'Launch in 2–3 Wochen'],
-  },
-  {
-    slug: 'individuelle-entwicklung',
-    category: 'web',
-    title: 'Individuelle Entwicklung',
-    footerLabel: 'Laravel & Astro.js Entwicklung',
-    desc: 'Custom Apps, Liquid-Entwicklung und API-Integrationen — mit Astro.js, Next.js und Laravel dort, wo es technisch Sinn macht. Maßgeschneidert, wenn Standard nicht ausreicht.',
-    image: iso.laravel,
-    cta: 'Projekt besprechen',
-    features: ['Custom Shopify Apps', 'Frontends: Astro.js & Next.js', 'Backends & APIs: Laravel', 'ERP / PIM / WMS Integration', 'Headless Commerce', 'Performance-Audits'],
+    slug: 'shopify-b2b',
+    category: 'shopify',
+    title: 'Shopify B2B & Großhandel',
+    navLabel: 'Shopify B2B',
+    desc: 'Großhandel auf Shopify: Händlerpreise, Kauf auf Rechnung, Schnelleinkauf und eigenes Händlerportal — auf Wunsch mit Anbindung an Ihr ERP oder CRM.',
+    image: iso.chart,
+    cta: 'B2B-Shop anfragen',
+    features: ['Händlerpreise & Preislisten', 'Kauf auf Rechnung & Zahlungsziele', 'Händlerportal mit Login', 'Schnellbestellung & Nachbestellung', 'Mengenrabatte & Mindestmengen', 'ERP- & CRM-Anbindung auf Anfrage'],
+    page: {
+      metaTitle: 'Shopify B2B Hamburg – Großhandel & Händlerportal',
+      metaDescription: 'Shopify B2B aus Hamburg: Händlerpreise, Kauf auf Rechnung, Händlerportal und ERP-/CRM-Anbindung. B2B und B2C in einem Shop. Kostenloses Erstgespräch.',
+      serviceType: 'Shopify B2B Development',
+      hero: {
+        title: 'Shopify B2B,',
+        accent: 'das Händler lieben.',
+        text: 'Wir bauen Ihren Großhandel auf Shopify: eigene Preise je Kunde, Kauf auf Rechnung, schnelle Nachbestellung — B2B und B2C in einem System, auf Wunsch verbunden mit Ihrem ERP oder CRM.',
+        image: '/images/heroes/hero-shopify.png',
+        imageWidth: 684,
+        imageHeight: 744,
+        seo: 'Shopify B2B & Großhandel in Hamburg — ',
+      },
+      intro: {
+        lead: 'Shopify B2B für Hersteller und Großhändler:',
+        text: 'Schluss mit Bestellungen per E-Mail, Excel-Preislisten und Telefon. Ihre Händler bestellen rund um die Uhr selbst — zu ihren Konditionen, und Ihr Team spart sich die manuelle Erfassung.',
+      },
+      useCases: ['Großhandel', 'Hersteller', 'Händlerportal', 'Wiederverkäufer', 'B2B + B2C in einem Shop', 'Außendienst-Bestellungen'],
+      benefits: {
+        label: 'Warum Shopify B2B?',
+        title: 'Weniger Aufwand pro Bestellung',
+        items: [
+          { icon: iso.chart, title: 'Eigene Konditionen', desc: 'Preislisten, Rabatte und Zahlungsziele je Kunde oder Kundengruppe.' },
+          { icon: iso.launch, title: 'Selbstbedienung 24/7', desc: 'Händler bestellen und bestellen nach, wann es ihnen passt.' },
+          { icon: iso.automation, title: 'Automatisch verbunden', desc: 'Bestellungen, Kunden und Bestände fließen in Ihr ERP oder CRM.' },
+          { icon: iso.shield, title: 'Ein System', desc: 'B2B und B2C in einem Shop — ein Backend, ein Lager, eine Wahrheit.' },
+        ],
+      },
+      included: {
+        title: 'Alles für Ihren B2B-Shop',
+        items: ['Analyse Ihrer Händlerprozesse', 'Firmenkonten & Standorte', 'Preislisten & Kataloge', 'Kauf auf Rechnung & Zahlungsziele', 'Schnellbestellformular', 'Händler-Login & Freigabe', 'ERP-/CRM-Anbindung (auf Anfrage)', 'Schulung & Launch'],
+      },
+      process: {
+        title: 'Vom Excel-Bestellprozess zum B2B-Shop',
+        steps: [
+          { title: 'Analyse', desc: 'Wie bestellen Ihre Händler heute, welche Konditionen gelten, welche Systeme sind beteiligt?' },
+          { title: 'Konzept', desc: 'Kundengruppen, Preislogik, Zahlungsarten und Schnittstellen festlegen.' },
+          { title: 'Umsetzung', desc: 'B2B-Funktionen in Shopify einrichten und das Händlerportal gestalten.' },
+          { title: 'Anbindung', desc: 'Auf Wunsch ERP oder CRM anbinden, damit Bestellungen und Bestände automatisch abgeglichen werden.' },
+          { title: 'Launch', desc: 'Händler einladen, Team schulen, erste Bestellungen begleiten.' },
+        ],
+      },
+      faqs: [
+        { q: 'Brauche ich dafür Shopify Plus?', a: 'Die vollen B2B-Funktionen wie Firmenkonten und Kataloge gibt es in Shopify Plus. Für kleinere Händlernetze lassen sich viele Anforderungen auch mit Apps im normalen Shopify-Tarif abbilden — wir beraten Sie, was sich rechnet.' },
+        { q: 'Könnt ihr unser ERP oder CRM anbinden?', a: 'Ja, auf Anfrage. Wir prüfen im Erstgespräch, welche Schnittstellen Ihr System bietet, und erstellen ein Angebot für die Anbindung.' },
+        { q: 'Können B2B- und Endkunden im selben Shop kaufen?', a: 'Ja. Händler sehen nach dem Login ihre Preise und Konditionen, Endkunden den normalen Shop.' },
+      ],
+      finalCta: { title: 'Großhandel digitalisieren?', text: 'Erzählen Sie uns, wie Ihre Händler heute bestellen — wir zeigen Ihnen, wie das auf Shopify aussieht.' },
+    },
   },
 
   // ── KI & Automatisierung ──────────────────────────────────────────
@@ -153,6 +194,9 @@ export const allServices: Service[] = [
         title: 'KI-Chatbots,',
         accent: 'die wirklich helfen.',
         text: 'Wir bauen KI-Assistenten, die Ihre Kunden auf Basis Ihrer eigenen Inhalte beraten — integriert in Shop, Website und Support-Tools.',
+        image: '/images/heroes/hero-ki-chatbots.png',
+        imageWidth: 758,
+        imageHeight: 760,
         seo: 'KI-Chatbots entwickeln in Hamburg — ',
       },
       intro: {
@@ -165,7 +209,7 @@ export const allServices: Service[] = [
         title: 'Antworten in Sekunden, rund um die Uhr',
         items: [
           { icon: iso.launch, title: '24/7 erreichbar', desc: 'Ihre Kunden bekommen sofort Antworten — auch nachts und am Wochenende.' },
-          { icon: iso.target, title: 'Auf Ihre Inhalte trainiert', desc: 'Antworten basieren auf Ihren Produkten, FAQs und Richtlinien.' },
+          { icon: iso.ki, title: 'Auf Ihre Inhalte trainiert', desc: 'Antworten basieren auf Ihren Produkten, FAQs und Richtlinien.' },
           { icon: iso.shield, title: 'DSGVO-konform', desc: 'EU-Hosting-Optionen, klare Datenflüsse und transparente Einwilligung.' },
           { icon: iso.chart, title: 'Messbar', desc: 'Auswertung von Fragen, Lücken und Conversions für stetige Verbesserung.' },
         ],
@@ -201,7 +245,7 @@ export const allServices: Service[] = [
     navLabel: 'KI-Einführung für Unternehmen',
     footerLabel: 'KI-Beratung & Einführung',
     desc: 'Wir richten KI in Ihrem Unternehmen ein: von der Potenzialanalyse über ChatGPT, Claude oder Microsoft Copilot im Team bis zu Automatisierungen, KI-Richtlinie und Schulung nach EU AI Act.',
-    image: iso.plan,
+    image: iso.ki,
     cta: 'KI-Erstgespräch buchen',
     features: ['KI-Potenzialanalyse & Workshop', 'Einrichtung von ChatGPT, Claude oder Copilot', 'Interner Wissensassistent', 'Prozessautomatisierung (z. B. n8n, Make)', 'KI-Richtlinie & DSGVO', 'Mitarbeiterschulung (EU AI Act)'],
     page: {
@@ -213,6 +257,9 @@ export const allServices: Service[] = [
         accent: 'richtig eingeführt.',
         text: 'Wir finden die Aufgaben, bei denen KI Ihrem Team wirklich Zeit spart, richten die passenden Tools sicher ein und schulen Ihre Mitarbeitenden — damit KI im Alltag genutzt wird und nicht in der Testphase stecken bleibt.',
         seo: 'KI-Beratung & Einführung in Hamburg — ',
+        image: '/images/heroes/hero-ki-beratung.png',
+        imageWidth: 760,
+        imageHeight: 756,
       },
       intro: {
         lead: 'KI-Beratung für kleine und mittlere Unternehmen in Hamburg und bundesweit remote:',
@@ -224,7 +271,7 @@ export const allServices: Service[] = [
         title: 'Vom KI-Hype zum messbaren Nutzen',
         items: [
           { icon: iso.target, title: 'Use Cases mit Wirkung', desc: 'Wir starten bei Ihren Abläufen, nicht bei Tools — und priorisieren nach Zeitersparnis und Aufwand.' },
-          { icon: iso.code, title: 'Einrichtung statt Folien', desc: 'Wir konfigurieren Tools, Zugänge und Automatisierungen selbst und binden sie an Ihre Systeme an.' },
+          { icon: iso.automation, title: 'Einrichtung statt Folien', desc: 'Wir konfigurieren Tools, Zugänge und Automatisierungen selbst und binden sie an Ihre Systeme an.' },
           { icon: iso.shield, title: 'DSGVO & EU AI Act', desc: 'Datenschutzfreundliche Anbieter, Auftragsverarbeitung, KI-Richtlinie und dokumentierte Schulungen.' },
           { icon: iso.talk, title: 'Team mitnehmen', desc: 'Praxisnahe Schulungen und Prompt-Vorlagen, damit Ihre Mitarbeitenden KI sicher und gern nutzen.' },
         ],
@@ -255,6 +302,123 @@ export const allServices: Service[] = [
         { q: 'Arbeitet ihr nur in Hamburg?', a: 'Workshops und Schulungen führen wir gern vor Ort in Hamburg und Umgebung durch. Für Unternehmen in ganz Deutschland arbeiten wir remote per Videocall.' },
       ],
       finalCta: { title: 'Bereit für KI im Team?', text: 'Erzählen Sie uns in zwei Minuten, wo Ihr Team Zeit verliert — wir melden uns mit konkreten Ideen, wo KI sich bei Ihnen lohnt.' },
+    },
+  },
+  {
+    slug: 'ki-kundenservice-shopify',
+    category: 'ki',
+    title: 'KI-Kundenservice für Shopify',
+    navLabel: 'KI-Kundenservice für Shops',
+    desc: 'Ein KI-Assistent für Ihren Shopify-Shop, der Fragen zu Bestellstatus, Versand, Retouren und Produkten automatisch beantwortet — und nur die kniffligen Fälle an Ihr Team gibt.',
+    image: iso.talk,
+    cta: 'KI-Kundenservice anfragen',
+    features: ['Bestellstatus & Sendungsverfolgung', 'Retouren & Umtausch', 'Produktberatung aus Ihrem Katalog', 'Übergabe an Ihr Team', 'E-Mail- & Chat-Support', 'DSGVO-konform'],
+    page: {
+      metaTitle: 'KI-Kundenservice für Shopify – Support automatisieren',
+      metaDescription: 'KI-Kundenservice für Shopify-Shops aus Hamburg: automatische Antworten zu Bestellstatus, Retouren und Produkten, DSGVO-konform. Kostenloses Erstgespräch.',
+      serviceType: 'AI Customer Service for E-Commerce',
+      hero: {
+        title: 'KI-Kundenservice',
+        accent: 'für Ihren Shop.',
+        text: '„Wo ist meine Bestellung?“, „Wie funktioniert die Retoure?“, „Passt mir Größe M?“ — ein KI-Assistent beantwortet diese Fragen in Sekunden, direkt mit Daten aus Ihrem Shopify-Shop.',
+        image: '/images/heroes/hero-ki-chatbots.png',
+        imageWidth: 758,
+        imageHeight: 760,
+        seo: 'KI-Kundenservice für Shopify — ',
+      },
+      intro: {
+        lead: 'Shopify und KI aus einer Hand:',
+        text: 'Weil wir Shops bauen und KI einführen, verbinden wir den Assistenten direkt mit Bestellungen, Produkten und Versanddaten. So beantwortet er echte Kundenfragen — nicht nur allgemeine FAQs.',
+      },
+      useCases: ['Bestellstatus', 'Versand & Lieferzeit', 'Retouren & Umtausch', 'Größenberatung', 'Produktfragen', 'Support-E-Mails'],
+      benefits: {
+        label: 'Warum KI im Support?',
+        title: 'Weniger Tickets, zufriedenere Kunden',
+        items: [
+          { icon: iso.launch, title: 'Sofort-Antworten', desc: 'Kunden bekommen rund um die Uhr eine Antwort — auch am Wochenende.' },
+          { icon: iso.shopify, title: 'Mit Shopify-Daten', desc: 'Bestellstatus, Sendungsnummer und Produktinfos kommen live aus Ihrem Shop.' },
+          { icon: iso.chart, title: 'Entlastet Ihr Team', desc: 'Wiederkehrende Fragen erledigt die KI, Ihr Team kümmert sich um die Sonderfälle.' },
+          { icon: iso.shield, title: 'DSGVO-konform', desc: 'Klare Datenflüsse, Auftragsverarbeitung und EU-Hosting-Optionen.' },
+        ],
+      },
+      included: {
+        title: 'Alles für einen KI-Kundenservice',
+        items: ['Analyse Ihrer häufigsten Kundenanfragen', 'Anbindung an Shopify', 'Wissensbasis aus FAQs & Richtlinien', 'Chat-Widget im Shop-Design', 'Optional: Antworten auf Support-E-Mails', 'Übergabe an Mensch', 'Auswertung der Anfragen', 'Launch & Einweisung'],
+      },
+      process: {
+        title: 'In wenigen Wochen live',
+        steps: [
+          { title: 'Anfragen auswerten', desc: 'Welche Fragen kommen am häufigsten — und welche kann die KI sicher beantworten?' },
+          { title: 'Anbindung', desc: 'Shopify-Daten, Versanddienstleister und Richtlinien verbinden.' },
+          { title: 'Verhalten festlegen', desc: 'Tonalität, Grenzen und wann an Ihr Team übergeben wird.' },
+          { title: 'Testen', desc: 'Mit echten Kundenfragen testen und nachschärfen.' },
+          { title: 'Live & verbessern', desc: 'Launch im Shop, Auswertung und laufende Optimierung.' },
+        ],
+      },
+      faqs: [
+        { q: 'Kann die KI wirklich den Bestellstatus nennen?', a: 'Ja. Nach einer Prüfung von Bestellnummer und E-Mail-Adresse liest der Assistent den Status und die Sendungsverfolgung aus Shopify aus.' },
+        { q: 'Was passiert bei Fragen, die die KI nicht beantworten kann?', a: 'Sie übergibt an Ihr Team — per E-Mail, Ticket oder Live-Chat, inklusive des bisherigen Gesprächsverlaufs.' },
+        { q: 'Was ist der Unterschied zu euren KI-Chatbots?', a: 'Der KI-Kundenservice ist auf Shopify-Shops spezialisiert und direkt mit Bestellungen, Versand und Retouren verbunden. Für Websites und interne Assistenten gibt es unsere allgemeinen KI-Chatbots.' },
+      ],
+      finalCta: { title: 'Support entlasten?', text: 'Schicken Sie uns Ihre häufigsten Kundenfragen — wir zeigen, wie viele davon die KI übernehmen kann.' },
+    },
+  },
+  {
+    slug: 'shop-automatisierung',
+    category: 'ki',
+    title: 'Automatisierung für Shops',
+    navLabel: 'Shop-Automatisierung',
+    desc: 'Wiederkehrende Aufgaben im Shop laufen automatisch: Rechnungen, Lagerbestand, Bewertungsanfragen und Benachrichtigungen — mit n8n, Make oder Shopify Flow, abgerechnet pro Workflow.',
+    image: iso.automation,
+    cta: 'Automatisierung anfragen',
+    features: ['Rechnungen & Buchhaltung', 'Lagerbestand & Nachbestellung', 'Bewertungsanfragen', 'Team-Benachrichtigungen', 'n8n, Make & Shopify Flow', 'Abrechnung pro Workflow'],
+    page: {
+      metaTitle: 'Shop-Automatisierung – Shopify Workflows mit n8n & Make',
+      metaDescription: 'Automatisierung für Shopify-Shops aus Hamburg: Rechnungen, Lager, Bewertungen und Benachrichtigungen automatisch – mit n8n, Make oder Shopify Flow. Pro Workflow abgerechnet.',
+      serviceType: 'E-Commerce Process Automation',
+      hero: {
+        title: 'Ihr Shop,',
+        accent: 'auf Autopilot.',
+        text: 'Rechnungen schreiben, Bestände prüfen, Bewertungen anfragen, das Team informieren: Wir automatisieren die Handgriffe, die Ihnen jeden Tag Zeit kosten — Workflow für Workflow, zum Festpreis.',
+        image: '/images/heroes/hero-ki-beratung.png',
+        imageWidth: 760,
+        imageHeight: 756,
+        seo: 'Automatisierung für Shopify-Shops — ',
+      },
+      intro: {
+        lead: 'Kleine Workflows, großer Effekt:',
+        text: 'Jeder automatisierte Ablauf spart Ihnen jede Woche Zeit und vermeidet Fehler. Sie zahlen pro Workflow — und sehen vorher, was er kostet.',
+      },
+      useCases: ['Rechnungen an Buchhaltung', 'Bestandswarnungen', 'Nachbestellung beim Lieferanten', 'Bewertungsanfragen', 'Slack-/E-Mail-Benachrichtigungen', 'KI-Produkttexte'],
+      benefits: {
+        label: 'Warum automatisieren?',
+        title: 'Weniger Handarbeit, weniger Fehler',
+        items: [
+          { icon: iso.automation, title: 'Läuft von allein', desc: 'Einmal eingerichtet, arbeitet der Workflow bei jeder Bestellung mit.' },
+          { icon: iso.chart, title: 'Planbare Kosten', desc: 'Festpreis pro Workflow statt offener Stundenabrechnung.' },
+          { icon: iso.ki, title: 'Mit KI, wo es hilft', desc: 'Texte, Kategorisierung oder Antworten übernimmt KI direkt im Workflow.' },
+          { icon: iso.shield, title: 'Sauber dokumentiert', desc: 'Sie wissen jederzeit, was automatisch passiert.' },
+        ],
+      },
+      included: {
+        title: 'In jedem Workflow enthalten',
+        items: ['Analyse des Ablaufs', 'Umsetzung mit n8n, Make oder Shopify Flow', 'Anbindung Ihrer Tools', 'Tests mit echten Daten', 'Fehler-Benachrichtigung', 'Kurze Dokumentation'],
+      },
+      process: {
+        title: 'So entsteht ein Workflow',
+        steps: [
+          { title: 'Ablauf aufnehmen', desc: 'Welche Aufgabe kostet Zeit — und was soll automatisch passieren?' },
+          { title: 'Festpreis', desc: 'Sie erhalten ein Angebot pro Workflow.' },
+          { title: 'Umsetzung', desc: 'Wir bauen und verbinden den Workflow mit Ihren Tools.' },
+          { title: 'Live', desc: 'Test mit echten Daten, Übergabe und Dokumentation.' },
+        ],
+      },
+      faqs: [
+        { q: 'Welche Tools könnt ihr verbinden?', a: 'Alles mit einer Schnittstelle: Shopify, Buchhaltung wie Lexware oder sevDesk, Versanddienstleister, Google Sheets, Slack, E-Mail und viele mehr.' },
+        { q: 'Was kostet ein Workflow?', a: 'Das hängt vom Umfang ab. Sie erhalten vorab einen Festpreis pro Workflow; hinzu kommen gegebenenfalls Lizenzkosten für n8n oder Make.' },
+        { q: 'Was passiert, wenn ein Workflow fehlschlägt?', a: 'Sie werden automatisch benachrichtigt. Mit Shopify-Care kümmern wir uns auch laufend um Ihre Workflows.' },
+      ],
+      finalCta: { title: 'Welche Aufgabe nervt am meisten?', text: 'Beschreiben Sie uns einen Ablauf — wir sagen Ihnen, ob und wie er sich automatisieren lässt.' },
     },
   },
 ];

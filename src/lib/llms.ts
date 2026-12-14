@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { SITE, YEARS_EXPERIENCE } from '@/config/site';
 import { servicesByCategory, serviceHref } from '@/data/services';
 import { projekte } from '@/data/projekte';
+import { pakete } from '@/data/pakete';
 import { careerJobs } from '@/data/careers';
 
 const abs = (path: string) => (path === '/' ? `${SITE.url}/` : `${SITE.url}${path}`);
@@ -20,7 +21,7 @@ async function getPosts() {
 
 const intro = () => `# ${SITE.name}
 
-> ${SITE.name} ist eine Shopify-, Web- und KI-Agentur aus ${SITE.address.city} (gegründet ${SITE.founded}). Wir entwickeln Shopify-Shops, migrieren Shops von WooCommerce, Magento, Shopware & Co. zu Shopify, bauen schnelle Landingpages und individuelle Software (Astro.js, Next.js, Laravel) und führen KI in Unternehmen ein – von der Potenzialanalyse über die Einrichtung von ChatGPT, Claude oder Microsoft Copilot bis zu KI-Chatbots, Automatisierungen und Schulungen nach EU AI Act. Wir arbeiten für Unternehmen in Hamburg und bundesweit remote.
+> ${SITE.name} ist eine Digitalagentur für Shopify und KI aus ${SITE.address.city} (gegründet ${SITE.founded}). Wir entwickeln Shopify-Shops, migrieren Shops von WooCommerce, Magento, Shopware & Co. zu Shopify, entwickeln Custom Themes und Apps und führen KI in Unternehmen ein – von der Potenzialanalyse über die Einrichtung von ChatGPT, Claude oder Microsoft Copilot bis zu KI-Chatbots, Automatisierungen und Schulungen nach EU AI Act. Wir arbeiten für Unternehmen in Hamburg und bundesweit remote.
 
 Wichtige Fakten:
 - Gründer: Serdar Sahbazoglu, entwickelt seit ${SITE.developingSince} professionell Software (${YEARS_EXPERIENCE} Jahre Erfahrung); Zula Studios gegründet ${SITE.founded}
@@ -28,7 +29,7 @@ Wichtige Fakten:
 - Einsatzgebiet: Hamburg und ganz Deutschland (remote), deutschsprachig
 - Kontakt: ${SITE.email} · ${SITE.phone}
 - Erstgespräch: kostenlos und unverbindlich, Antwort innerhalb von 24 Stunden — ${abs('/projekt-starten')}
-- Schwerpunkte: Shopify (Custom Themes, Liquid, Apps), Shopify-Migration, Astro.js, Next.js, Laravel, Headless Commerce, KI-Beratung & KI-Einführung, KI-Chatbots, Prozessautomatisierung`;
+- Schwerpunkte: Shopify (Custom Themes, Liquid, Apps), Shopify-Migration, KI-Beratung & KI-Einführung, KI-Chatbots, Prozessautomatisierung`;
 
 export async function buildLlmsTxt(): Promise<string> {
   const posts = await getPosts();
@@ -42,11 +43,19 @@ export async function buildLlmsTxt(): Promise<string> {
   }
 
   sections.push(
+    `## Pakete & Festpreise\n\n` +
+      [
+        link('Alle Pakete', '/pakete', 'Einstiegspakete für Shopify und KI sowie Branchenpakete mit Festpreis'),
+        ...pakete.map(p => link(`${p.title} (${p.preis})`, p.href ?? `/pakete#${p.slug}`, `${p.desc} Ergebnis: ${p.ergebnis}`)),
+      ].join('\n'),
+  );
+
+  sections.push(
     `## Referenzen\n\n` +
       [
         link('Alle Referenzen', '/referenzen', 'Übersicht aller Kundenprojekte'),
         ...projekte.map(p =>
-          link(`${p.client} (${p.service}, ${p.jahr})`, `/referenzen/${p.slug}`, `${p.tagline} Tech: ${p.techStack.join(', ')}.`),
+          link(`${p.client} (${p.service}, ${p.jahr})`, `/referenzen/${p.slug}`, `${p.tagline} Schwerpunkte: ${p.schwerpunkte.join(', ')}.`),
         ),
       ].join('\n'),
   );
@@ -111,6 +120,22 @@ export async function buildLlmsFullTxt(): Promise<string> {
     }
   }
 
+  out.push('## Pakete & Festpreise (netto)');
+  for (const p of pakete) {
+    out.push(
+      [
+        `### ${p.title} — ${p.preis}`,
+        `URL: ${abs(p.href ?? `/pakete#${p.slug}`)}`,
+        '',
+        p.desc,
+        '',
+        'Umfang:',
+        ...p.umfang.map(u => `- ${u}`),
+        `Ergebnis: ${p.ergebnis}`,
+      ].join('\n'),
+    );
+  }
+
   out.push('## Referenzen');
   for (const p of projekte) {
     out.push(
@@ -118,7 +143,7 @@ export async function buildLlmsFullTxt(): Promise<string> {
         `### ${p.client} — ${p.service} (${p.jahr})`,
         `URL: ${abs(`/referenzen/${p.slug}`)}`,
         `Branche: ${p.industry}`,
-        `Technologien: ${p.techStack.join(', ')}`,
+        `Schwerpunkte: ${p.schwerpunkte.join(', ')}`,
         '',
         p.description,
         '',

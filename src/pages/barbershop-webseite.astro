@@ -2,6 +2,7 @@
 import SEO from '@/components/SEO.astro';
 import Icon from '@/components/Icon.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
+import LandingMotion from '@/components/LandingMotion.astro';
 import { SITE } from '@/config/site';
 import { faqPageSchema, serviceSchema } from '@/lib/schema';
 
@@ -158,6 +159,7 @@ const seoDescription = city
       canonical="/barbershop-webseite"
       schema={pageSchema}
     />
+    <LandingMotion poster="/videos/branche-barber-poster.jpg" />
 
     <style is:global>
       :root {
@@ -203,48 +205,54 @@ const seoDescription = city
 
     <main>
       <!-- Hero -->
-      <section class="hero">
-        <div class="container">
-          <div class="hero-grid">
-            <div>
-              <p class="eyebrow">
-                {city ? `Barbershop Webseite ${localLabel}` : `Barbershop Webseite · ${SITE.address.city}`}
-              </p>
-              <h1>Barbershop Webseite.<br/><span>Ab 69 € pro Monat.</span></h1>
-              <p class="hero-copy">
-                {city
-                  ? `Drei Pakete für Salons ${localLabel} – Terminbuchung, Hosting und Betreuung in einem planbaren Preis.`
-                  : `Drei klare Pakete für Barbershops und Friseure – Terminbuchung, Hosting und Betreuung aus Hamburg, deutschlandweit.`}
-              </p>
+      <section class="hero lm-hero" data-hero>
+        <div class="lm-hero__media" aria-hidden="true">
+          <video
+            class="lm-hero__video"
+            poster="/videos/branche-barber-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-hero-video
+          >
+            <source src="/videos/branche-barber.webm" type="video/webm" />
+            <source src="/videos/branche-barber.mp4" type="video/mp4" />
+          </video>
+          <div class="lm-hero__shade"></div>
+          <div class="lm-hero__fade"></div>
+        </div>
+        <div class="container lm-hero__inner">
+          <div class="lm-hero__copy" data-hero-content>
+            <p class="eyebrow" data-hero-item style="--i:0">
+              {city ? `Barbershop Webseite ${localLabel}` : `Barbershop Webseite · ${SITE.address.city}`}
+            </p>
+            <h1 data-hero-item style="--i:1">Barbershop Webseite.<br/><span>Ab 69 € pro Monat.</span></h1>
+            <p class="hero-copy" data-hero-item style="--i:2">
+              {city
+                ? `Drei Pakete für Salons ${localLabel} – Terminbuchung, Hosting und Betreuung in einem planbaren Preis.`
+                : `Drei klare Pakete für Barbershops und Friseure – Terminbuchung, Hosting und Betreuung aus Hamburg, deutschlandweit.`}
+            </p>
+            <div data-hero-item style="--i:3">
               <a href="#pakete" class="cta hero-cta">Pakete vergleichen</a>
-              <p class="hero-note">0 € Einrichtung bei 24 Monaten · sonst einmalig 299 € · Preise netto</p>
             </div>
-            <figure class="hero-photo">
-              <img
-                src="/images/barbershop-hero.jpg"
-                alt="Barber bei einem präzisen Haarschnitt in einem modernen Salon"
-                width="1024"
-                height="683"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <figcaption>Ihr Handwerk verdient einen ebenso professionellen Online-Auftritt.</figcaption>
-            </figure>
+            <p class="hero-note" data-hero-item style="--i:4">0 € Einrichtung bei 24 Monaten · sonst einmalig 299 € · Preise netto</p>
           </div>
         </div>
+        <p class="lm-hero__caption">Ihr Handwerk verdient einen ebenso professionellen Online-Auftritt.</p>
       </section>
 
       <!-- Preise -->
       <section id="pakete" class="section scroll-mt-16">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="eyebrow">Drei klare Pakete</p>
             <h2>Wählen Sie, was zu Ihrem Salon passt.</h2>
             <p>Keine versteckten Technik-Kosten. Sie erhalten Webseite, Hosting und Betreuung aus einer Hand.</p>
           </div>
 
-          <div class="pricing-grid">
+          <div class="pricing-grid" data-stagger="lift">
             {packages.map(item => (
               <article class:list={['price-card', { featured: item.recommended }]}>
                 {item.recommended && <p class="recommendation">Unsere Empfehlung</p>}
@@ -253,7 +261,7 @@ const seoDescription = city
                   <h3>{item.name}</h3>
                   <p>{item.description}</p>
                 </div>
-                <p class="price"><strong>{item.price} €</strong><span>/ Monat</span></p>
+                <p class="price"><strong><span data-count={item.price}>{item.price}</span> €</strong><span>/ Monat</span></p>
                 <p class="setup"><strong>{item.setup}</strong><span>{item.setupNote}</span></p>
                 <a href="#kontakt" class:list={['package-cta', { primary: item.recommended }]} data-package={item.name}>
                   {item.name} anfragen
@@ -267,7 +275,7 @@ const seoDescription = city
             ))}
           </div>
 
-          <p class="pricing-note">
+          <p class="pricing-note" data-reveal="fade">
             Bei einer Laufzeit von 24 Monaten entfällt die Einrichtungsgebühr. Ohne diese Laufzeit fällt einmalig eine Einrichtungsgebühr von 299 € an.
             Alle Preise verstehen sich netto zzgl. gesetzlicher Umsatzsteuer.
             Der konkrete Leistungsumfang wird vor Vertragsabschluss schriftlich festgehalten.
@@ -279,12 +287,12 @@ const seoDescription = city
       <section id="enthalten" class="section border-y border-[#E4E4E9] bg-[#FAFAF8] scroll-mt-16">
         <div class="container">
           <div class="included-layout">
-            <div class="section-intro">
+            <div class="section-intro" data-reveal>
               <p class="eyebrow">In jedem Paket</p>
               <h2>Wir kümmern uns auch nach dem Start.</h2>
               <p>Ihre Webseite bleibt technisch gepflegt, sicher und erreichbar. Sie brauchen sich nicht um Updates oder Hosting zu kümmern.</p>
             </div>
-            <div class="included-list">
+            <div class="included-list" data-stagger="left">
               <p><img src="/images/body/body-talk.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span><b>Persönlicher Ansprechpartner</b><span>Direkter Kontakt statt Ticketsystem.</span></span></p>
               <p><img src="/images/body/body-launch.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span><b>Hosting & Sicherheit</b><span>Technischer Betrieb und regelmäßige Updates.</span></span></p>
               <p><img src="/images/body/body-mobile.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span><b>Mobile Optimierung</b><span>Saubere Darstellung auf Smartphone, Tablet und Desktop.</span></span></p>
@@ -297,16 +305,16 @@ const seoDescription = city
       <!-- Ablauf -->
       <section class="section">
         <div class="container">
-          <div class="section-intro process-intro">
+          <div class="section-intro process-intro" data-reveal>
             <p class="eyebrow">Einfach starten</p>
             <h2>In drei Schritten zu Ihrer Webseite.</h2>
           </div>
-          <ol class="process">
+          <ol class="process" data-stagger="lift" data-progress>
             <li><img src="/images/body/body-talk.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>01</span><h3>Kostenlos sprechen</h3><p>Wir klären, welches Paket und welcher Umfang sinnvoll sind.</p></li>
             <li><img src="/images/body/body-plan.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>02</span><h3>Webseite gestalten</h3><p>Wir entwickeln den Auftritt passend zu Ihrem Salon.</p></li>
             <li><img src="/images/body/body-launch.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>03</span><h3>Online gehen</h3><p>Nach Ihrer Freigabe veröffentlichen und betreuen wir die Seite.</p></li>
           </ol>
-          <p class="mt-10 text-[13.5px] leading-6 text-[#62626E]">
+          <p class="mt-10 text-[13.5px] leading-6 text-[#62626E]" data-reveal="fade">
             Erst Vorteile und Ablauf verstehen?{' '}
             <a href={awarenessHref} class="font-semibold text-[#00C45C] hover:underline">Zur Übersicht für Barbershops</a>
           </p>
@@ -316,9 +324,9 @@ const seoDescription = city
       <!-- FAQ -->
       <section id="faq" class="section border-y border-[#E4E4E9] bg-[#FAFAF8] scroll-mt-16">
         <div class="container max-w-3xl">
-          <div class="section-intro"><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet.</h2></div>
+          <div class="section-intro" data-reveal><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet.</h2></div>
           {faqs.map(faq => (
-            <details class="faq-item">
+            <details class="faq-item" data-reveal>
               <summary><span>{faq.q}</span><span aria-hidden="true">+</span></summary>
               <p>{faq.a}</p>
             </details>
@@ -330,7 +338,7 @@ const seoDescription = city
       <section id="kontakt" class="section bg-white border-t border-[#E4E6EB] scroll-mt-16">
         <div class="container">
           <div class="contact-layout">
-            <div>
+            <div data-reveal>
               <p class="eyebrow">Unverbindlich anfragen</p>
               <h2>Welches Paket passt zu Ihrem Salon?</h2>
               <p>Wir melden uns persönlich, beantworten Ihre Fragen und empfehlen nur den Umfang, den Sie wirklich benötigen.</p>
@@ -339,7 +347,7 @@ const seoDescription = city
                 <a href={awarenessHref} class="font-semibold text-[#00C45C] hover:underline">Vorteile & Ablauf ansehen</a>
               </p>
             </div>
-            <div class="form-shell">
+            <div class="form-shell" data-reveal="scale">
               <h3>Kostenloses Erstgespräch anfragen</h3>
               <p>Persönliche Antwort · Kein Verkaufsdruck</p>
               <form id="lead-form" novalidate>
@@ -395,21 +403,19 @@ const seoDescription = city
   .cta.is-loading { opacity: .7; pointer-events: none; }
   .header-cta { min-height: 2.75rem; padding-block: .65rem; }
 
-  .hero { padding-block: clamp(3.75rem,7vw,6rem); background: #0A0A0C; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 3rem; align-items: center; }
-  .hero h1 { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2.2rem,5vw,3.6rem); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: -.035em; }
+  .hero h1 { margin: 0 0 1.25rem; color: #fff; font-size: clamp(2.4rem,5.6vw,4.1rem); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; letter-spacing: -.035em; }
   .hero h1 span { color: #00F573; }
-  .hero-copy { max-width: 31rem; margin: 0 0 1.75rem; color: rgba(255,255,255,.75); font-size: 1rem; line-height: 1.65; }
-  .hero-note { margin: 1.25rem 0 0; color: rgba(255,255,255,.5); font-size: .75rem; line-height: 1.55; }
-  .hero .eyebrow { color: rgba(255,255,255,.55); }
-  .hero-photo { width: 100%; max-width: 480px; margin: 0 auto; }
-  .hero-photo img { display: block; width: 100%; height: auto; border: 1px solid #E4E6EB; border-radius: .625rem; }
-  .hero-photo figcaption { margin-top: .75rem; padding-left: .75rem; border-left: 2px solid #00F573; color: rgba(255,255,255,.55); font-size: .75rem; line-height: 1.55; }
+  .hero-copy { max-width: 31rem; margin: 0 0 1.75rem; color: rgba(255,255,255,.8); font-size: 1.0625rem; line-height: 1.65; }
+  .hero-note { margin: 1.25rem 0 0; color: rgba(255,255,255,.58); font-size: .75rem; line-height: 1.55; }
+  .hero .eyebrow { color: #00F573; }
+  .hero-cta { box-shadow: 0 10px 30px -10px rgba(0,245,115,.55); }
 
   .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: stretch; max-width: 34rem; margin-inline: auto; }
   .price-card.featured { order: -1; }
   .price-card__head { min-height: 0; margin-bottom: 1.5rem; }
-  .price-card { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 1.75rem; border: 1px solid #DCDCE2; border-radius: .625rem; background: #fff; }
+  .price-card { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 1.75rem; border: 1px solid #DCDCE2; border-radius: .625rem; background: #fff; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .price-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -28px rgba(10,10,12,.35); }
+  .price-card.featured { box-shadow: 0 22px 50px -30px rgba(0,196,92,.6); }
   .price-card.featured { border: 2px solid #00C45C; padding: calc(1.75rem - 1px); }
   .recommendation { position: absolute; top: 0; right: 1.25rem; margin: 0; padding: .45rem .7rem; background: #00F573; color: #1D273D; font-size: .625rem; font-weight: 700; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
   .price-card__head { padding-top: .25rem; }
@@ -422,6 +428,9 @@ const seoDescription = city
   .setup { display: flex; flex-direction: column; gap: .15rem; margin: .5rem 0 1.25rem; color: #62626E; font-size: .7rem; line-height: 1.5; }
   .setup strong { color: #00C45C; font-size: .8125rem; }
   .package-cta { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .7rem 1rem; border: 1px solid #D4D4D9; border-radius: .5rem; color: #0A0A0C; font-size: .8125rem; font-weight: 600; text-decoration: none; }
+  .package-cta { transition: background .2s ease, border-color .2s ease; }
+  .package-cta:hover { border-color: #0A0A0C; }
+  .package-cta.primary:hover { background: #3FF98F; border-color: #3FF98F; }
   .package-cta.primary { border-color: #00F573; background: #00F573; color: #1D273D; }
   .price-card ul { display: flex; flex-direction: column; gap: .75rem; margin: 1.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid #E4E4E9; list-style: none; }
   .price-card li { display: grid; grid-template-columns: 1rem minmax(0,1fr); gap: .6rem; align-items: start; color: #44444F; font-size: .8125rem; line-height: 1.5; }
@@ -490,7 +499,6 @@ const seoDescription = city
   }
 
   @media (min-width: 900px) {
-    .hero-grid { grid-template-columns: minmax(0,1fr) 450px; gap: 2.5rem; }
     .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
     .price-card.featured { order: 0; }
     .price-card__head { min-height: 7.5rem; margin-bottom: 0; }

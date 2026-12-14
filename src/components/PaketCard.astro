@@ -1,0 +1,28 @@
+---
+import IsoIcon from '@/components/IsoIcon.astro';
+import { paketHref, type Paket } from '@/data/pakete';
+
+interface Props { p: Paket; i: number }
+const { p, i } = Astro.props;
+const preisZusatz = p.preisWert ? (p.monatlich ? 'netto' : 'Festpreis, netto') : '';
+---
+<article id={p.slug} class="flex flex-col rounded-2xl border border-[#E4E6EB] bg-white p-6 lg:p-7 hover:border-[#00F573]/60 transition-colors scroll-mt-24" data-reveal data-delay={String(i + 1)}>
+  <IsoIcon src={p.image} />
+  <h3 class="mt-5 font-bold text-[#0C0C0F] text-xl tracking-[-0.02em]">{p.title}</h3>
+  <p class="mt-1 text-[14px] font-semibold text-[#00C45C]">{p.kurz}</p>
+  <p class="mt-4 flex items-baseline gap-2 flex-wrap">
+    <span class="font-extrabold text-[#0A0A0C] text-2xl lg:text-[1.75rem] tracking-[-0.03em]">{p.preis}</span>
+    <span class="text-[12px] text-[#88888F]">{preisZusatz}</span>
+  </p>
+  <p class="mt-4 text-[#62626E] text-[14.5px] leading-relaxed">{p.desc}</p>
+  <ul class="mt-5 space-y-2">
+    {p.umfang.map(u => (
+      <li class="flex items-start gap-2.5 text-[14px] text-[#44444F]">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" class="text-accent-500 shrink-0 mt-1"><path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {u}
+      </li>
+    ))}
+  </ul>
+  <p class="mt-5 rounded-xl bg-[#F4F5F7] px-4 py-3 text-[13.5px] text-[#0A0A0C] leading-snug"><strong>Ergebnis:</strong> {p.ergebnis}</p>
+  <a href={paketHref(p)} class="btn btn-primary mt-6 justify-center">{p.cta}</a>
+</article>

@@ -9,6 +9,7 @@
 import SEO from '@/components/SEO.astro';
 import Icon from '@/components/Icon.astro';
 import ConsentBanner from '@/components/ConsentBanner.astro';
+import LandingMotion from '@/components/LandingMotion.astro';
 import { SITE } from '@/config/site';
 import { faqPageSchema, serviceSchema } from '@/lib/schema';
 import { projekte } from '@/data/projekte';
@@ -131,6 +132,7 @@ const navLinks = [
       canonical="/gebaeudereinigung"
       schema={pageSchema}
     />
+    <LandingMotion poster="/videos/branche-reinigung-poster.jpg" />
 
     <!-- ── META PIXEL (Platzhalter) ─────────────────────────────────────────
          Wird erst nach Einwilligung über das Consent-Banner geladen.
@@ -205,52 +207,51 @@ const navLinks = [
       <!-- ══════════════════════════════════════════════════════════
            2. HERO
       ══════════════════════════════════════════════════════════ -->
-      <section class="hero-section bg-[#0A0A0C]">
-        <div class="container">
-          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(240px,0.75fr)] gap-10 lg:gap-12 items-center">
+      <section class="hero-section lm-hero" data-hero>
+        <div class="lm-hero__media" aria-hidden="true">
+          <video
+            class="lm-hero__video"
+            poster="/videos/branche-reinigung-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-hero-video
+          >
+            <source src="/videos/branche-reinigung.webm" type="video/webm" />
+            <source src="/videos/branche-reinigung.mp4" type="video/mp4" />
+          </video>
+          <div class="lm-hero__shade"></div>
+          <div class="lm-hero__fade"></div>
+        </div>
 
-            <div class="min-w-0">
-              <h1 class="hero-title font-extrabold italic uppercase text-white tracking-[-0.035em] mb-5">
-                <span class="hero-title-line">Webseite für Ihre</span>
-                <span class="hero-title-line text-[#00F573]">Gebäudereinigung.</span>
-              </h1>
+        <div class="container lm-hero__inner">
+          <div class="lm-hero__copy min-w-0 max-w-[42rem]" data-hero-content>
+            <h1 class="hero-title font-extrabold italic uppercase text-white tracking-[-0.035em] mb-5" data-hero-item style="--i:1">
+              <span class="hero-title-line">Webseite für Ihre</span>
+              <span class="hero-title-line text-[#00F573]">Gebäudereinigung.</span>
+            </h1>
 
-              <p class="text-white/75 text-[15px] sm:text-base leading-[1.65] mb-7 max-w-[500px]">
-                Professionelle Webseiten für Reinigungsfirmen aus {SITE.address.city} –
-                Leistungen klar erklärt, lokal auffindbar und auf Anfragen ausgerichtet.
-              </p>
+            <p class="text-white/80 text-[15px] sm:text-[17px] leading-[1.65] mb-7 max-w-[500px]" data-hero-item style="--i:2">
+              Professionelle Webseiten für Reinigungsfirmen aus {SITE.address.city} –
+              Leistungen klar erklärt, lokal auffindbar und auf Anfragen ausgerichtet.
+            </p>
 
-              <div>
-                <a href="#kontakt" class="lp-cta-btn hero-cta justify-center px-7 py-4 text-[15px]">
-                  Kostenloses Erstgespräch sichern
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-              </div>
-
-              <p class="text-white/50 text-[12.5px] leading-5 mt-5">
-                Unverbindlich · Persönlich · Ohne Verkaufsdruck
-              </p>
+            <div data-hero-item style="--i:3">
+              <a href="#kontakt" class="lp-cta-btn hero-cta justify-center px-7 py-4 text-[15px]">
+                Kostenloses Erstgespräch sichern
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </div>
 
-            <!-- Authentisches Branchenmotiv statt abstraktem Website-Mockup -->
-            <figure class="m-0 mx-auto w-full max-w-[500px]">
-              <img
-                src="/images/gebaeudereinigung-hero.jpg"
-                alt="Inhaber und Team einer Gebäudereinigung in einem gepflegten Bürogebäude"
-                width="1024"
-                height="683"
-                class="block w-full rounded-lg border border-[#E4E6EB] object-cover"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <figcaption class="mt-3 border-l-2 border-[#00F573] pl-3 text-[12px] leading-[1.5] text-white/55">
-                Gute Arbeit verdient einen professionellen ersten Eindruck.
-              </figcaption>
-            </figure>
-
+            <p class="text-white/60 text-[12.5px] leading-5 mt-5" data-hero-item style="--i:4">
+              Unverbindlich · Persönlich · Ohne Verkaufsdruck
+            </p>
           </div>
         </div>
+
+        <p class="lm-hero__caption">Gute Arbeit verdient einen professionellen ersten Eindruck.</p>
       </section>
 
       <!-- ══════════════════════════════════════════════════════════
@@ -258,7 +259,7 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section class="section-space bg-white">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">Kommt Ihnen das bekannt vor?</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Gute Arbeit – aber online kommt sie nicht an?
@@ -268,7 +269,7 @@ const navLinks = [
             </p>
           </div>
 
-          <ul class="problem-list max-w-3xl" role="list">
+          <ul class="problem-list max-w-3xl" role="list" data-stagger="left">
             {probleme.map((problem, index) => (
               <li>
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -288,7 +289,7 @@ const navLinks = [
       <section id="vorteile" class="section-space bg-[#F4F5F7] scroll-mt-16">
         <div class="container">
           <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-20">
-            <div class="section-intro lg:sticky lg:top-28 lg:self-start lg:mb-0">
+            <div class="section-intro lg:sticky lg:top-28 lg:self-start lg:mb-0" data-reveal>
               <p class="label">Die Lösung</p>
               <h2 class="font-bold text-[#0A0A0C]">
               Eine Webseite, die für Sie arbeitet.
@@ -298,7 +299,7 @@ const navLinks = [
               </p>
             </div>
 
-            <div class="benefit-list">
+            <div class="benefit-list" data-stagger>
               {vorteile.map(v => (
                 <div class="benefit-row">
                   <img src={v.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -322,14 +323,14 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section class="section-space bg-white">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">Was Sie bekommen</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Das Wesentliche, sauber umgesetzt.
             </h2>
           </div>
 
-          <div class="service-list">
+          <div class="service-list" data-stagger>
             {leistungen.map(l => (
               <div class="service-row">
                 <img src={l.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -349,7 +350,7 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section class="section-space bg-[#FAFAF8] border-y border-[#EBEBEF]">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">Der Unterschied</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Vorher / Nachher
@@ -362,7 +363,7 @@ const navLinks = [
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-4xl">
 
             <!-- VORHER -->
-            <div class="rounded-lg border border-[#EBEBEF] bg-white overflow-hidden">
+            <div class="compare-card rounded-lg border border-[#EBEBEF] bg-white overflow-hidden" data-reveal="left">
               <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EBEBEF]">
                 <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#A05252]">Vorher: typische veraltete Seite</span>
                 <span class="w-2 h-2 rounded-full bg-red-400" aria-hidden="true"></span>
@@ -406,7 +407,7 @@ const navLinks = [
             </div>
 
             <!-- NACHHER -->
-            <div class="rounded-lg border border-[#C6F9D8] bg-white overflow-hidden">
+            <div class="compare-card compare-card--after rounded-lg border border-[#C6F9D8] bg-white overflow-hidden" data-reveal="right">
               <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EBEBEF]">
                 <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#00C45C]">Nachher: Webseite von Zula Studios</span>
                 <span class="w-2 h-2 rounded-full bg-[#00F573]" aria-hidden="true"></span>
@@ -463,14 +464,14 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section id="ablauf" class="section-space bg-white scroll-mt-16">
         <div class="container">
-          <div class="section-intro process-intro">
+          <div class="section-intro process-intro" data-reveal>
             <p class="label">Transparent & unkompliziert</p>
             <h2 class="font-bold text-[#0A0A0C]">
               In drei Schritten zur neuen Webseite
             </h2>
           </div>
 
-          <ol class="process-list">
+          <ol class="process-list" data-stagger="lift" data-progress>
             {ablauf.map((s, i) => (
               <li>
                 <img src={s.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -489,7 +490,7 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section class="section-space bg-white border-y border-[#E4E6EB]">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">So könnte es aussehen</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Ihre Reinigungsleistungen – klar präsentiert
@@ -500,7 +501,7 @@ const navLinks = [
           </div>
 
           <!-- Browser frame with service grid -->
-          <div class="max-w-3xl rounded-lg border border-[#E4E6EB] bg-[#F4F5F7] overflow-hidden shadow-sm">
+          <div class="max-w-3xl rounded-lg border border-[#E4E6EB] bg-[#F4F5F7] overflow-hidden shadow-sm" data-reveal="scale">
             <div class="flex items-center gap-1.5 px-4 py-3 border-b border-[#E4E6EB] bg-white">
               <span class="w-2.5 h-2.5 rounded-full bg-[#E4E6EB]" aria-hidden="true"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-[#E4E6EB]" aria-hidden="true"></span>
@@ -513,7 +514,7 @@ const navLinks = [
             <div class="bg-white p-6 sm:p-8">
               <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#00C45C] mb-1.5">Unsere Leistungen</p>
               <p class="font-bold text-[#0A0A0C] text-lg tracking-[-0.02em] mb-5">Sauberkeit für jedes Objekt</p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" data-stagger="scale">
                 {branchenLeistungen.map(b => (
                   <div class="rounded-md border border-[#EBEBEF] p-3.5">
                     <div class="mb-2.5">
@@ -534,14 +535,14 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section id="referenzen" class="section-space bg-white scroll-mt-16">
         <div class="container">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">Warum Zula Studios</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Worauf Sie sich verlassen können
             </h2>
           </div>
 
-          <div class="trust-list">
+          <div class="trust-list" data-stagger>
             {vertrauen.map(v => (
               <div class="trust-row">
                 <img src={v.icon} alt="" width="160" height="160" loading="lazy" decoding="async" />
@@ -554,7 +555,7 @@ const navLinks = [
           </div>
 
           {hochform && (
-            <article class="case-card mt-12 max-w-3xl">
+            <article class="case-card mt-12 max-w-3xl" data-reveal>
               <p class="label mb-3">Kundenprojekt · Gebäudereinigung</p>
               <div class="rounded-lg border border-[#EBEBEF] bg-[#FAFAF8] overflow-hidden">
                 <div class="p-6 sm:p-8">
@@ -576,10 +577,10 @@ const navLinks = [
                   </div>
                   <p class="text-[#44444F] text-[15px] leading-relaxed mb-5 m-0">{hochform.tagline}</p>
                   <p class="text-[#62626E] text-sm leading-relaxed mb-6 m-0">{hochform.resultText}</p>
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6" data-stagger="scale">
                     {hochform.metrics.map(m => (
                       <div class="rounded-md border border-[#EBEBEF] bg-white px-3 py-2.5 text-center">
-                        <div class="font-bold text-[#0A0A0C] text-[15px] leading-tight">{m.value}</div>
+                        <div class="font-bold text-[#0A0A0C] text-[15px] leading-tight">{/^\d+$/.test(m.value) ? <span data-count={m.value}>{m.value}</span> : m.value}</div>
                         <div class="text-[#AEAEB5] text-[10px] leading-snug mt-0.5">{m.label}</div>
                       </div>
                     ))}
@@ -608,7 +609,7 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section class="section-space bg-[#ECFFF4] border-y border-[#C6F9D8]">
         <div class="container">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl" data-reveal>
             <p class="label text-[#00C45C]">Kostenlose Einschätzung</p>
             <h2 class="font-bold text-[#0A0A0C] tracking-[-0.025em] mb-4" style="font-size: clamp(1.65rem, 3.2vw, 2.4rem); line-height: 1.16;">
               Wie professionell wirkt Ihre Gebäudereinigung online?
@@ -631,7 +632,7 @@ const navLinks = [
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-12 lg:gap-16 items-center">
 
             <!-- Left copy -->
-            <div>
+            <div data-reveal>
               <p class="label">Jetzt starten</p>
               <h2 class="font-bold text-[#0A0A0C] tracking-[-0.03em] mb-4" style="font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.16;">
                 Ihre neue Webseite<br/>
@@ -672,7 +673,7 @@ const navLinks = [
             </div>
 
             <!-- Right: form -->
-            <div>
+            <div data-reveal="scale">
               <div class="h-1 bg-[#00F573] rounded-t-lg"></div>
               <div class="bg-white rounded-b-lg border border-[#E4E6EB] border-t-0 px-5 pt-7 pb-7 sm:px-8 shadow-sm">
 
@@ -759,14 +760,14 @@ const navLinks = [
       ══════════════════════════════════════════════════════════ -->
       <section id="faq" class="section-space bg-[#FAFAF8] border-t border-[#EBEBEF] scroll-mt-16">
         <div class="container max-w-3xl">
-          <div class="section-intro">
+          <div class="section-intro" data-reveal>
             <p class="label">Häufige Fragen</p>
             <h2 class="font-bold text-[#0A0A0C]">
               Kurz beantwortet
             </h2>
           </div>
 
-          <div class="faq-list">
+          <div class="faq-list" data-stagger>
             {faqs.map(faq => (
               <details class="faq-item border-t border-[#D4D4D9]">
                 <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer select-none">
@@ -1088,7 +1089,7 @@ const navLinks = [
   }
 
   .hero-title {
-    font-size: clamp(2.2rem, 5vw, 3.1rem);
+    font-size: clamp(2.3rem, 5.4vw, 3.4rem);
     line-height: 0.95;
     overflow-wrap: normal;
     word-break: normal;
@@ -1096,12 +1097,13 @@ const navLinks = [
   .hero-title-line { display: block; }
 
   @media (min-width: 1024px) {
-    .hero-title { font-size: 2.7rem; }
+    .hero-title { font-size: 3.3rem; }
   }
 
-  .hero-section {
-    padding-block: clamp(3.75rem, 7vw, 6rem);
-  }
+  .hero-title { text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  .hero-cta { box-shadow: 0 10px 30px -10px rgba(0,245,115,.55); }
+  .compare-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+  .compare-card--after:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -30px rgba(0,196,92,.55); }
 
   @media (max-width: 389px) {
     .hero-cta { font-size: 0.875rem; }

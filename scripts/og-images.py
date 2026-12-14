@@ -69,7 +69,7 @@ def eyebrow_for(path: str) -> str:
     for prefix, label in SECTIONS:
         if path.startswith(prefix):
             return label
-    return 'Shopify Agentur Hamburg'
+    return 'Digitalagentur Hamburg'
 
 
 def wrap(draw, text, font, width):

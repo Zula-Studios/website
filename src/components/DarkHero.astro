@@ -12,6 +12,19 @@ interface Props {
   seo?: string;
   imageWidth?: number;
   imageHeight?: number;
+  /**
+   * Optionales Loop-Video (Pfad ohne Endung, z. B. /videos/hero-home).
+   * Erwartet <pfad>.webm, <pfad>.mp4 und <pfad>-poster.jpg. Das Poster ist
+   * sofort sichtbar (LCP), das Video spielt stumm in Schleife; bei
+   * „Bewegung reduzieren“ bleibt das Standbild stehen.
+   */
+  video?: string;
+  /**
+   * Optionales Vollbild-Hintergrundvideo (Pfad ohne Endung, z. B. /videos/hero-brand).
+   * Läuft stumm hinter dem Text mit dunklem Verlauf für Lesbarkeit; die
+   * rechte Bildspalte entfällt dann. Erwartet .webm, .mp4 und -poster.jpg.
+   */
+  backgroundVideo?: string;
 }
 
 const {
@@ -22,14 +35,35 @@ const {
   seo,
   imageWidth = 800,
   imageHeight = 800,
+  video,
+  backgroundVideo,
 } = Astro.props;
 
 // Keyword-Zeile sichtbar über dem Titel (kein versteckter Text in der H1)
 const eyebrow = seo?.trim().replace(/\s*[—–:.-]\s*$/, '');
 ---
 
-<section class="bg-[#0A0A0C] pt-24 lg:pt-28 overflow-hidden">
-  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center">
+<section class="relative bg-[#0A0A0C] pt-24 lg:pt-28 overflow-hidden">
+  {backgroundVideo && (
+    <div class="absolute inset-0" aria-hidden="true">
+      <video
+        class="absolute inset-0 h-full w-full object-cover"
+        poster={`${backgroundVideo}-poster.jpg`}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        data-hero-video
+      >
+        <source src={`${backgroundVideo}.webm`} type="video/webm" />
+        <source src={`${backgroundVideo}.mp4`} type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,#0A0A0C_0%,rgba(10,10,12,0.88)_38%,rgba(10,10,12,0.45)_70%,rgba(10,10,12,0.25)_100%)] max-lg:bg-[rgba(10,10,12,0.72)]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A0A0C] to-transparent"></div>
+    </div>
+  )}
+  <div class="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center">
     <div class="relative z-10 px-5 sm:px-8 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))] lg:pr-10 py-12 lg:py-16">
       {crumbs.length > 0 && (
         <nav class="flex items-center gap-2 text-xs text-white/45 mb-8 flex-wrap" aria-label="Brotkrumen">
@@ -59,18 +93,51 @@ const eyebrow = seo?.trim().replace(/\s*[—–:.-]\s*$/, '');
         <slot />
       </div>
     </div>
+    {backgroundVideo ? (
+      <div class="hidden lg:block min-h-[560px]"></div>
+    ) : (
     <div class="relative flex items-end justify-center lg:justify-end min-h-[220px] sm:min-h-[280px] lg:min-h-[440px] pointer-events-none px-6 lg:pr-8 lg:pl-0 pb-4 lg:pb-8">
-      <img
-        src={image}
-        alt=""
-        width={imageWidth}
-        height={imageHeight}
-        class="w-full max-w-[400px] h-auto object-contain"
-        decoding="async"
-      />
+      {video ? (
+        <video
+          class="hero-video w-full max-w-[480px] aspect-square object-cover"
+          width="720"
+          height="720"
+          poster={`${video}-poster.jpg`}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+          data-hero-video
+        >
+          <source src={`${video}.webm`} type="video/webm" />
+          <source src={`${video}.mp4`} type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          src={image}
+          alt=""
+          width={imageWidth}
+          height={imageHeight}
+          class="w-full max-w-[400px] h-auto object-contain"
+          decoding="async"
+        />
+      )}
     </div>
+    )}
   </div>
 </section>
+
+<script>
+  // Bei „Bewegung reduzieren“ Standbild zeigen statt Animation
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach(v => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+</script>
 
 <style>
   .hero-copy :global(p) {
