@@ -25,6 +25,8 @@ export interface Projekt {
   tags: string[];
   testimonial?: { quote: string; name: string; role: string };
   url?: string;
+  /** Kundenlogo für die Logo-Leiste (PNG, transparent, Originalmaße in px) */
+  logo?: { src: string; width: number; height: number };
   featured: boolean;
   cardBg: string;
   cardAccent: string;
@@ -67,6 +69,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Shopify', 'Full-Service', 'Google Ads', 'Meta Ads', 'TikTok', 'B2B'],
     url: 'https://acosparis.com',
+    logo: { src: '/images/kunden/acos-paris.png', width: 229, height: 96 },
     featured: true,
     cardBg: 'linear-gradient(145deg, #2A1810 0%, #1A120C 55%, #12100E 100%)',
     cardAccent: '#C9A84C',
@@ -106,6 +109,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Webdesign', 'SEO', 'B2B', 'Lokale SEO', 'Gebäudereinigung'],
     url: 'https://hochform-management.de',
+    logo: { src: '/images/kunden/hochform.png', width: 139, height: 96 },
     featured: true,
     cardBg: 'linear-gradient(145deg, #0E3A52 0%, #123A4A 50%, #0F2A38 100%)',
     cardAccent: '#38BDF8',
@@ -145,6 +149,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Performance', 'Leadgenerierung', 'Lokale SEO', 'Core Web Vitals'],
     url: 'https://easy-kfzgutachten.de',
+    logo: { src: '/images/kunden/easy-gutachten.png', width: 295, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #0F3D2A 0%, #123528 55%, #0F1F18 100%)',
     cardAccent: '#34D399',
@@ -184,6 +189,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Performance', 'Lokale SEO', 'Leadgenerierung', 'Core Web Vitals'],
     url: 'https://dnmz-engineering.de',
+    logo: { src: '/images/kunden/dnmz-engineering.png', width: 123, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #2A1F4A 0%, #1E1838 55%, #14121F 100%)',
     cardAccent: '#A78BFA',
@@ -223,6 +229,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Performance', 'Lokale SEO', 'Hamburg', 'Leadgenerierung'],
     url: 'https://kfzgutachter-alhajji.de',
+    logo: { src: '/images/kunden/kfzgutachter-alhajji.png', width: 105, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #4A1A1A 0%, #2A1212 55%, #1A1010 100%)',
     cardAccent: '#F87171',
@@ -262,6 +269,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Backend', 'Bezahlfunktion', 'Lexware', 'Prozessdigitalisierung', 'Automatisierung'],
     url: 'https://kv-sofort.de',
+    logo: { src: '/images/kunden/kv-sofort.png', width: 397, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #0F3D38 0%, #123530 55%, #0F1F1C 100%)',
     cardAccent: '#2DD4BF',
@@ -301,6 +309,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Webdesign', 'Lokale SEO', 'Terminbuchung', 'Norderstedt', 'KFZ-Werkstatt'],
     url: 'https://kfz-technik-nord.de',
+    logo: { src: '/images/kunden/kfz-technik-nord.png', width: 1417, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #2A3038 0%, #1C222A 55%, #14181E 100%)',
     cardAccent: '#94A3B8',
@@ -340,6 +349,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Performance', 'Leadgenerierung', 'Conversion', 'Core Web Vitals'],
     url: 'https://www.unfallpaten.de',
+    logo: { src: '/images/kunden/unfallpaten.png', width: 473, height: 96 },
     featured: true,
     cardBg: 'linear-gradient(145deg, #4A1414 0%, #2A1010 55%, #1A0C0C 100%)',
     cardAccent: '#F87171',
@@ -418,6 +428,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Webdesign', 'Leadgenerierung', 'SEO', 'Legal Tech'],
     url: 'https://juright.de',
+    logo: { src: '/images/kunden/juright.png', width: 384, height: 96 },
     featured: true,
     cardBg: 'linear-gradient(145deg, #241F5C 0%, #1A1745 55%, #110F2B 100%)',
     cardAccent: '#A5B4FC',
@@ -458,6 +469,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Webdesign', 'Leadgenerierung', 'Upload-Formular', 'SEO', 'Tracking'],
     url: 'https://blitzerpaten.de',
+    logo: { src: '/images/kunden/blitzerpaten.png', width: 612, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #0B3A7A 0%, #0C2E5E 55%, #0A1C3A 100%)',
     cardAccent: '#60A5FA',
@@ -497,6 +509,7 @@ export const projekte: Projekt[] = [
     ],
     tags: ['Webdesign', 'Personalvermittlung', 'Recruiting', 'WhatsApp'],
     url: 'https://miro-personal.de',
+    logo: { src: '/images/kunden/miro-personal.png', width: 347, height: 96 },
     featured: false,
     cardBg: 'linear-gradient(145deg, #0F3B44 0%, #0E2F36 55%, #0B1D22 100%)',
     cardAccent: '#22D3EE',

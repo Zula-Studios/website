@@ -74,7 +74,14 @@ const processSteps = [
   { n: '04', title: 'Launch', desc: 'Sauberer Go-Live und Support weit über den Launch hinaus.' },
 ];
 
-const clientNames = [...new Set(projekte.map(p => p.client))];
+/** Kundenlogos: je Marke einmal, optisch gleich groß (gleiche Fläche statt gleicher Höhe) */
+const clientLogos = projekte
+  .filter(p => p.logo)
+  .map(p => {
+    const ratio = p.logo!.width / p.logo!.height;
+    const height = Math.min(52, Math.round(Math.sqrt(4400 / ratio)));
+    return { name: p.client, href: `/referenzen/${p.slug}`, src: p.logo!.src, height, width: Math.round(height * ratio) };
+  });
 
 const kiServices = services.filter(s => s.category === 'ki');
 
@@ -124,16 +131,25 @@ const pageSchema = [
   </DarkHero>
 
   <!-- CLIENTS -->
-  <div class="bg-white border-b border-[#E4E6EB] py-4 overflow-hidden" aria-label="Kunden">
-    <div class="marquee-track">
-      {[...clientNames, ...clientNames].map(name => (
-        <span class="flex items-center gap-6 px-7 text-[#AEAEB5] text-sm font-semibold tracking-[0.08em] uppercase whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#00F573] shrink-0"></span>
-          {name}
-        </span>
-      ))}
+  <div class="bg-white border-b border-[#E4E6EB] py-6 overflow-hidden" aria-label="Kunden">
+    <div class="marquee-track items-center">
+      {[0, 1].map(copy => clientLogos.map(logo => (
+        <a
+          href={logo.href}
+          class="client-logo flex items-center px-8 lg:px-10 shrink-0"
+          aria-hidden={copy === 1 ? 'true' : undefined}
+          tabindex={copy === 1 ? -1 : undefined}
+        >
+          <img src={logo.src} alt={copy === 0 ? logo.name : ''} width={logo.width} height={logo.height} loading="lazy" decoding="async" style={`height:${logo.height}px;width:auto`} />
+        </a>
+      )))}
     </div>
   </div>
+
+  <style>
+    .client-logo img { filter: grayscale(1); opacity: .5; transition: filter .3s ease, opacity .3s ease; }
+    .client-logo:hover img, .client-logo:focus-visible img { filter: none; opacity: 1; }
+  </style>
 
   <!-- INTRO -->
   <section class="py-20 lg:py-28 bg-white">

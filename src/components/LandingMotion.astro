@@ -122,6 +122,8 @@ const { poster } = Astro.props;
     opacity: 0;
     transform: translate3d(0, 28px, 0);
   }
+  /* Seitliche Reveal-Animationen dürfen kein horizontales Scrollen erzeugen */
+  html, body { overflow-x: clip; }
   .js [data-reveal="left"]:not(.is-in)  { transform: translate3d(-36px, 0, 0); }
   .js [data-reveal="right"]:not(.is-in) { transform: translate3d(36px, 0, 0); }
   .js [data-reveal="scale"]:not(.is-in) { transform: scale(.94); }

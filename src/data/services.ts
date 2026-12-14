@@ -16,7 +16,7 @@ import { iso } from './visuals';
  *   Detailseite, Sitemap), bis sie live gehen soll.
  */
 
-export type ServiceCategoryId = 'shopify' | 'ki';
+export type ServiceCategoryId = 'shopify' | 'ki' | 'b2b';
 
 export interface ServiceCategory {
   id: ServiceCategoryId;
@@ -39,6 +39,12 @@ export const serviceCategories: ServiceCategory[] = [
     label: 'KI',
     title: 'KI & Automatisierung',
     desc: 'KI-Beratung, Einführung und Assistenten, die Abläufe beschleunigen — integriert in Ihren Shop, Ihre Website und Ihre Tools.',
+  },
+  {
+    id: 'b2b',
+    label: 'ERP & CRM',
+    title: 'ERP & CRM für B2B',
+    desc: 'Individuell entwickelte ERP- und CRM-Systeme für B2B-Unternehmen — passgenau für Ihre Prozesse statt Standardsoftware von der Stange.',
   },
 ];
 
@@ -114,66 +120,6 @@ export const allServices: Service[] = [
     image: iso.migration,
     cta: 'Migration starten',
     features: ['Datenmigration (Produkte, Kunden, Bestellungen)', 'SEO URL-Redirects', 'Zero-Downtime Ansatz', 'QA & Testing', 'Post-Launch Support'],
-  },
-
-  {
-    slug: 'shopify-b2b',
-    category: 'shopify',
-    title: 'Shopify B2B & Großhandel',
-    navLabel: 'Shopify B2B',
-    desc: 'Großhandel auf Shopify: Händlerpreise, Kauf auf Rechnung, Schnelleinkauf und eigenes Händlerportal — auf Wunsch mit Anbindung an Ihr ERP oder CRM.',
-    image: iso.chart,
-    cta: 'B2B-Shop anfragen',
-    features: ['Händlerpreise & Preislisten', 'Kauf auf Rechnung & Zahlungsziele', 'Händlerportal mit Login', 'Schnellbestellung & Nachbestellung', 'Mengenrabatte & Mindestmengen', 'ERP- & CRM-Anbindung auf Anfrage'],
-    page: {
-      metaTitle: 'Shopify B2B Hamburg – Großhandel & Händlerportal',
-      metaDescription: 'Shopify B2B aus Hamburg: Händlerpreise, Kauf auf Rechnung, Händlerportal und ERP-/CRM-Anbindung. B2B und B2C in einem Shop. Kostenloses Erstgespräch.',
-      serviceType: 'Shopify B2B Development',
-      hero: {
-        title: 'Shopify B2B,',
-        accent: 'das Händler lieben.',
-        text: 'Wir bauen Ihren Großhandel auf Shopify: eigene Preise je Kunde, Kauf auf Rechnung, schnelle Nachbestellung — B2B und B2C in einem System, auf Wunsch verbunden mit Ihrem ERP oder CRM.',
-        image: '/images/heroes/hero-shopify.png',
-        imageWidth: 684,
-        imageHeight: 744,
-        seo: 'Shopify B2B & Großhandel in Hamburg — ',
-      },
-      intro: {
-        lead: 'Shopify B2B für Hersteller und Großhändler:',
-        text: 'Schluss mit Bestellungen per E-Mail, Excel-Preislisten und Telefon. Ihre Händler bestellen rund um die Uhr selbst — zu ihren Konditionen, und Ihr Team spart sich die manuelle Erfassung.',
-      },
-      useCases: ['Großhandel', 'Hersteller', 'Händlerportal', 'Wiederverkäufer', 'B2B + B2C in einem Shop', 'Außendienst-Bestellungen'],
-      benefits: {
-        label: 'Warum Shopify B2B?',
-        title: 'Weniger Aufwand pro Bestellung',
-        items: [
-          { icon: iso.chart, title: 'Eigene Konditionen', desc: 'Preislisten, Rabatte und Zahlungsziele je Kunde oder Kundengruppe.' },
-          { icon: iso.launch, title: 'Selbstbedienung 24/7', desc: 'Händler bestellen und bestellen nach, wann es ihnen passt.' },
-          { icon: iso.automation, title: 'Automatisch verbunden', desc: 'Bestellungen, Kunden und Bestände fließen in Ihr ERP oder CRM.' },
-          { icon: iso.shield, title: 'Ein System', desc: 'B2B und B2C in einem Shop — ein Backend, ein Lager, eine Wahrheit.' },
-        ],
-      },
-      included: {
-        title: 'Alles für Ihren B2B-Shop',
-        items: ['Analyse Ihrer Händlerprozesse', 'Firmenkonten & Standorte', 'Preislisten & Kataloge', 'Kauf auf Rechnung & Zahlungsziele', 'Schnellbestellformular', 'Händler-Login & Freigabe', 'ERP-/CRM-Anbindung (auf Anfrage)', 'Schulung & Launch'],
-      },
-      process: {
-        title: 'Vom Excel-Bestellprozess zum B2B-Shop',
-        steps: [
-          { title: 'Analyse', desc: 'Wie bestellen Ihre Händler heute, welche Konditionen gelten, welche Systeme sind beteiligt?' },
-          { title: 'Konzept', desc: 'Kundengruppen, Preislogik, Zahlungsarten und Schnittstellen festlegen.' },
-          { title: 'Umsetzung', desc: 'B2B-Funktionen in Shopify einrichten und das Händlerportal gestalten.' },
-          { title: 'Anbindung', desc: 'Auf Wunsch ERP oder CRM anbinden, damit Bestellungen und Bestände automatisch abgeglichen werden.' },
-          { title: 'Launch', desc: 'Händler einladen, Team schulen, erste Bestellungen begleiten.' },
-        ],
-      },
-      faqs: [
-        { q: 'Brauche ich dafür Shopify Plus?', a: 'Die vollen B2B-Funktionen wie Firmenkonten und Kataloge gibt es in Shopify Plus. Für kleinere Händlernetze lassen sich viele Anforderungen auch mit Apps im normalen Shopify-Tarif abbilden — wir beraten Sie, was sich rechnet.' },
-        { q: 'Könnt ihr unser ERP oder CRM anbinden?', a: 'Ja, auf Anfrage. Wir prüfen im Erstgespräch, welche Schnittstellen Ihr System bietet, und erstellen ein Angebot für die Anbindung.' },
-        { q: 'Können B2B- und Endkunden im selben Shop kaufen?', a: 'Ja. Händler sehen nach dem Login ihre Preise und Konditionen, Endkunden den normalen Shop.' },
-      ],
-      finalCta: { title: 'Großhandel digitalisieren?', text: 'Erzählen Sie uns, wie Ihre Händler heute bestellen — wir zeigen Ihnen, wie das auf Shopify aussieht.' },
-    },
   },
 
   // ── KI & Automatisierung ──────────────────────────────────────────
@@ -374,7 +320,7 @@ export const allServices: Service[] = [
     features: ['Rechnungen & Buchhaltung', 'Lagerbestand & Nachbestellung', 'Bewertungsanfragen', 'Team-Benachrichtigungen', 'n8n, Make & Shopify Flow', 'Abrechnung pro Workflow'],
     page: {
       metaTitle: 'Shop-Automatisierung – Shopify Workflows mit n8n & Make',
-      metaDescription: 'Automatisierung für Shopify-Shops aus Hamburg: Rechnungen, Lager, Bewertungen und Benachrichtigungen automatisch – mit n8n, Make oder Shopify Flow. Pro Workflow abgerechnet.',
+      metaDescription: 'Shopify-Automatisierung aus Hamburg: Rechnungen, Lager, Bewertungen und Benachrichtigungen automatisch – mit n8n, Make oder Shopify Flow, pro Workflow.',
       serviceType: 'E-Commerce Process Automation',
       hero: {
         title: 'Ihr Shop,',
@@ -419,6 +365,71 @@ export const allServices: Service[] = [
         { q: 'Was passiert, wenn ein Workflow fehlschlägt?', a: 'Sie werden automatisch benachrichtigt. Mit Shopify-Care kümmern wir uns auch laufend um Ihre Workflows.' },
       ],
       finalCta: { title: 'Welche Aufgabe nervt am meisten?', text: 'Beschreiben Sie uns einen Ablauf — wir sagen Ihnen, ob und wie er sich automatisieren lässt.' },
+    },
+  },
+
+  // ── ERP & CRM ─────────────────────────────────────────────────────
+  {
+    slug: 'erp-crm-entwicklung',
+    category: 'b2b',
+    title: 'ERP & CRM nach Maß für B2B',
+    navLabel: 'ERP & CRM Entwicklung',
+    footerLabel: 'ERP & CRM nach Maß',
+    desc: 'Wir entwickeln individuelle ERP- und CRM-Systeme für B2B-Unternehmen: Kunden, Aufträge, Angebote, Lager und Abrechnung in einem System, das genau zu Ihren Abläufen passt.',
+    image: iso.chart,
+    cta: 'ERP/CRM-Projekt anfragen',
+    features: ['Individuelles CRM', 'ERP für Aufträge, Lager & Abrechnung', 'Kunden- & Händlerportale', 'Schnittstellen zu Shop, Buchhaltung & Tools', 'Rollen & Rechte', 'KI-Funktionen & Automatisierung'],
+    page: {
+      metaTitle: 'ERP & CRM Entwicklung Hamburg – individuell für B2B',
+      metaDescription: 'Individuelle ERP- und CRM-Systeme für B2B-Unternehmen aus Hamburg: Kunden, Aufträge, Lager und Abrechnung in einem System, passgenau entwickelt. Kostenloses Erstgespräch.',
+      serviceType: 'Custom ERP and CRM Development',
+      hero: {
+        title: 'ERP & CRM,',
+        accent: 'gebaut für Ihre Prozesse.',
+        text: 'Statt Excel-Listen, Insellösungen und Standardsoftware, die nie ganz passt: Wir entwickeln Ihr eigenes ERP- oder CRM-System — genau so, wie Ihr Unternehmen arbeitet.',
+        image: '/images/heroes/hero-project.png',
+        imageWidth: 810,
+        imageHeight: 724,
+        seo: 'Individuelle ERP- & CRM-Entwicklung für B2B in Hamburg — ',
+      },
+      intro: {
+        lead: 'Custom-made ERP und CRM für den Mittelstand:',
+        text: 'Wir bilden Ihre Abläufe in einer Software ab, die Ihnen gehört — von der ersten Anfrage über Angebot und Auftrag bis zur Rechnung. Ohne Lizenzkosten pro Nutzer und ohne Kompromisse bei Ihren Prozessen.',
+      },
+      useCases: ['Kundenverwaltung (CRM)', 'Angebote & Aufträge', 'Lager & Warenwirtschaft', 'Abrechnung & Rechnungen', 'Kunden- & Händlerportal', 'Außendienst & Service'],
+      benefits: {
+        label: 'Warum eine eigene Lösung?',
+        title: 'Software, die sich Ihnen anpasst',
+        items: [
+          { icon: iso.target, title: 'Passt genau', desc: 'Ihre Prozesse geben die Software vor — nicht umgekehrt.' },
+          { icon: iso.automation, title: 'Alles verbunden', desc: 'Shop, Buchhaltung, E-Mail und Tools fließen in einem System zusammen.' },
+          { icon: iso.chart, title: 'Volle Übersicht', desc: 'Kunden, Aufträge und Zahlen auf einen Blick — in Echtzeit.' },
+          { icon: iso.shield, title: 'Gehört Ihnen', desc: 'Keine Lizenzgebühren pro Nutzer, sichere Rollen und Rechte, DSGVO-konform.' },
+        ],
+      },
+      included: {
+        title: 'Von der Analyse bis zum laufenden System',
+        items: ['Prozessanalyse & Workshop', 'Konzept & Klick-Prototyp', 'Individuelle Entwicklung', 'Datenübernahme aus Altsystemen', 'Schnittstellen zu Shop & Buchhaltung', 'Rollen, Rechte & Sicherheit', 'Schulung Ihres Teams', 'Wartung & Weiterentwicklung'],
+      },
+      process: {
+        title: 'Schritt für Schritt zu Ihrem System',
+        text: 'Wir starten mit den wichtigsten Funktionen und bauen das System danach gezielt aus.',
+        steps: [
+          { title: 'Analyse', desc: 'Wie arbeitet Ihr Team heute, wo entstehen Doppelarbeit und Fehler?' },
+          { title: 'Konzept & Prototyp', desc: 'Klickbarer Entwurf, damit Sie früh sehen und testen, wie das System funktioniert.' },
+          { title: 'Erste Version', desc: 'Die Kernfunktionen gehen zuerst live — schneller Nutzen statt Großprojekt.' },
+          { title: 'Datenübernahme & Schnittstellen', desc: 'Bestehende Daten übernehmen, Shop, Buchhaltung und Tools anbinden.' },
+          { title: 'Schulung & Launch', desc: 'Team einweisen, Start begleiten.' },
+          { title: 'Weiterentwicklung', desc: 'Neue Funktionen und Automatisierungen nach Bedarf.' },
+        ],
+      },
+      faqs: [
+        { q: 'Warum nicht einfach eine Standardsoftware?', a: 'Standardsoftware ist sinnvoll, wenn Ihre Abläufe zum Standard passen. Sobald Sie Workarounds, Excel-Listen oder mehrere Tools brauchen, ist eine eigene Lösung oft günstiger im Betrieb — und Sie zahlen keine Lizenz pro Nutzer.' },
+        { q: 'Was kostet ein individuelles ERP oder CRM?', a: 'Das hängt vom Funktionsumfang ab. Wir starten mit den wichtigsten Funktionen zum Festpreis und erweitern danach Schritt für Schritt. Nach dem kostenlosen Erstgespräch erhalten Sie ein konkretes Angebot.' },
+        { q: 'Können bestehende Daten übernommen werden?', a: 'Ja. Wir übernehmen Kunden, Artikel und Aufträge aus Excel, Altsystemen oder anderer Software.' },
+        { q: 'Lässt sich das System mit unserem Shop verbinden?', a: 'Ja, zum Beispiel mit Shopify: Bestellungen, Kunden und Bestände werden automatisch abgeglichen.' },
+      ],
+      finalCta: { title: 'Ihr eigenes ERP oder CRM?', text: 'Erzählen Sie uns, wie Ihr Team heute arbeitet — wir zeigen Ihnen, wie ein passendes System aussehen kann.' },
     },
   },
 ];
