@@ -13,7 +13,7 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   /**
-   * Optionales Loop-Video (Pfad ohne Endung, z. B. /videos/hero-home).
+   * Optionales Loop-Video (Pfad ohne Endung, z. B. /videos/hero-brand).
    * Erwartet <pfad>.webm, <pfad>.mp4 und <pfad>-poster.jpg. Das Poster ist
    * sofort sichtbar (LCP), das Video spielt stumm in Schleife; bei
    * „Bewegung reduzieren“ bleibt das Standbild stehen.
@@ -25,6 +25,8 @@ interface Props {
    * rechte Bildspalte entfällt dann. Erwartet .webm, .mp4 und -poster.jpg.
    */
   backgroundVideo?: string;
+  /** Es gibt eine 720p-Variante (<name>-720.webm/.mp4) für kleinere Bildschirme */
+  backgroundVideoMobile?: boolean;
 }
 
 const {
@@ -37,6 +39,7 @@ const {
   imageHeight = 800,
   video,
   backgroundVideo,
+  backgroundVideoMobile = false,
 } = Astro.props;
 
 // Keyword-Zeile sichtbar über dem Titel (kein versteckter Text in der H1)
@@ -56,6 +59,12 @@ const eyebrow = seo?.trim().replace(/\s*[—–:.-]\s*$/, '');
         preload="metadata"
         data-hero-video
       >
+        {backgroundVideoMobile && (
+          <source src={`${backgroundVideo}-720.webm`} type="video/webm" media="(max-width: 1023px)" />
+        )}
+        {backgroundVideoMobile && (
+          <source src={`${backgroundVideo}-720.mp4`} type="video/mp4" media="(max-width: 1023px)" />
+        )}
         <source src={`${backgroundVideo}.webm`} type="video/webm" />
         <source src={`${backgroundVideo}.mp4`} type="video/mp4" />
       </video>

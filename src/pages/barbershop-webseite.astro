@@ -32,10 +32,6 @@ function sanitizeCity(value: string | null): string {
 const city = sanitizeCity(Astro.url.searchParams.get('stadt') ?? Astro.url.searchParams.get('city'));
 const campaign = (Astro.url.searchParams.get('utm_campaign') ?? Astro.url.searchParams.get('kampagne') ?? '').slice(0, 60);
 const localLabel = city ? `in ${city}` : '';
-const awarenessParams = new URLSearchParams();
-if (city) awarenessParams.set('stadt', city);
-if (campaign) awarenessParams.set('utm_campaign', campaign);
-const awarenessHref = awarenessParams.toString() ? `/webseite-barbershops?${awarenessParams}` : '/webseite-barbershops';
 
 const packages = [
   {
@@ -314,10 +310,6 @@ const seoDescription = city
             <li><img src="/images/body/body-plan.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>02</span><h3>Webseite gestalten</h3><p>Wir entwickeln den Auftritt passend zu Ihrem Salon.</p></li>
             <li><img src="/images/body/body-launch.jpg" alt="" width="160" height="160" loading="lazy" decoding="async" /><span>03</span><h3>Online gehen</h3><p>Nach Ihrer Freigabe veröffentlichen und betreuen wir die Seite.</p></li>
           </ol>
-          <p class="mt-10 text-[13.5px] leading-6 text-[#62626E]" data-reveal="fade">
-            Erst Vorteile und Ablauf verstehen?{' '}
-            <a href={awarenessHref} class="font-semibold text-[#00C45C] hover:underline">Zur Übersicht für Barbershops</a>
-          </p>
         </div>
       </section>
 
@@ -342,10 +334,6 @@ const seoDescription = city
               <p class="eyebrow">Unverbindlich anfragen</p>
               <h2>Welches Paket passt zu Ihrem Salon?</h2>
               <p>Wir melden uns persönlich, beantworten Ihre Fragen und empfehlen nur den Umfang, den Sie wirklich benötigen.</p>
-              <p class="mt-5 text-[13.5px] leading-6 text-[#62626E]">
-                Noch unsicher?{' '}
-                <a href={awarenessHref} class="font-semibold text-[#00C45C] hover:underline">Vorteile & Ablauf ansehen</a>
-              </p>
             </div>
             <div class="form-shell" data-reveal="scale">
               <h3>Kostenloses Erstgespräch anfragen</h3>
@@ -424,7 +412,7 @@ const seoDescription = city
   .price-card__head p { margin: 0; color: #62626E; font-size: .8125rem; line-height: 1.6; }
   .price { display: flex; align-items: baseline; gap: .35rem; margin: 0; }
   .price strong { font-size: clamp(2.2rem,4vw,3rem); line-height: 1.1; letter-spacing: -.045em; }
-  .price span { color: #62626E; font-size: .75rem; }
+  .price > span { color: #62626E; font-size: .8125rem; }
   .setup { display: flex; flex-direction: column; gap: .15rem; margin: .5rem 0 1.25rem; color: #62626E; font-size: .7rem; line-height: 1.5; }
   .setup strong { color: #00C45C; font-size: .8125rem; }
   .package-cta { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .7rem 1rem; border: 1px solid #D4D4D9; border-radius: .5rem; color: #0A0A0C; font-size: .8125rem; font-weight: 600; text-decoration: none; }

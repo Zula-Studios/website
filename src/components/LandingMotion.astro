@@ -1,7 +1,7 @@
 ---
 /**
  * Gemeinsame Bewegungs-Ebene für die Branchen-Landingpages
- * (barbershop-webseite, webseite-barbershops, gebaeudereinigung).
+ * (barbershop-webseite, gebaeudereinigung).
  *
  * Im <head> einbinden. Stellt bereit:
  * - Vollbild-Hero mit Hintergrundvideo (.lm-hero …)
@@ -65,8 +65,8 @@ const { poster } = Astro.props;
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(10,10,12,.55) 0%, rgba(10,10,12,0) 28%),
-      rgba(10,10,12,.66);
+      linear-gradient(180deg, rgba(10,10,12,.45) 0%, rgba(10,10,12,0) 28%),
+      rgba(10,10,12,.52);
   }
   .lm-hero__fade {
     position: absolute;
@@ -92,8 +92,8 @@ const { poster } = Astro.props;
   @media (min-width: 900px) {
     .lm-hero__shade {
       background:
-        linear-gradient(90deg, rgba(10,10,12,.94) 0%, rgba(10,10,12,.84) 36%, rgba(10,10,12,.42) 68%, rgba(10,10,12,.22) 100%),
-        linear-gradient(180deg, rgba(10,10,12,.5) 0%, rgba(10,10,12,0) 30%);
+        linear-gradient(90deg, rgba(10,10,12,.86) 0%, rgba(10,10,12,.66) 36%, rgba(10,10,12,.2) 68%, rgba(10,10,12,.04) 100%),
+        linear-gradient(180deg, rgba(10,10,12,.38) 0%, rgba(10,10,12,0) 30%);
     }
   }
   @media (max-width: 899px) {
