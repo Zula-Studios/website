@@ -27,6 +27,14 @@ import { GTM_ID } from './gtm';
     security_storage: 'granted',
     wait_for_update: 500,
   });
+  // Eigene Besuche markieren: einmal https://www.zulastudios.com/?intern=1 aufrufen
+  // (?intern=0 hebt es wieder auf). GA4 filtert traffic_type=internal heraus.
+  try {
+    var flag = new URLSearchParams(location.search).get('intern');
+    if (flag === '1') localStorage.setItem('zula-internal', '1');
+    if (flag === '0') localStorage.removeItem('zula-internal');
+    if (localStorage.getItem('zula-internal') === '1') dataLayer.push({ traffic_type: 'internal' });
+  } catch (e) {}
   (function (w, d, s, l, i) {
     w[l] = w[l] || [];
     w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
