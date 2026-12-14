@@ -507,6 +507,7 @@ const seoDescription = city
 </style>
 
 <script>
+  import { leadSubmitted } from '@/lib/tracking';
   const selectedPackage = document.getElementById('selected-package') as HTMLInputElement | null;
   document.querySelectorAll<HTMLElement>('[data-package]').forEach(link => {
     link.addEventListener('click', () => {
@@ -568,8 +569,7 @@ const seoDescription = city
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error ?? 'Unbekannter Fehler');
-      const params = new URLSearchParams({ name: data.name ?? '', email: data.email ?? '' });
-      window.location.href = `/danke?${params.toString()}`;
+      leadSubmitted('barbershop', { name: data.name, email: data.email });
     } catch (cause) {
       submit?.classList.remove('is-loading');
       submit?.removeAttribute('aria-busy');

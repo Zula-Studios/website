@@ -243,6 +243,7 @@ const schema = [contactPageSchema, localBusinessSchema()];
 </style>
 
 <script>
+  import { leadSubmitted } from '@/lib/tracking';
   // ── Checkbox ────────────────────────────────────────────────────────────────
   const cbWrapper = document.getElementById('cb-wrapper');
   const cbInput   = document.getElementById('datenschutz') as HTMLInputElement | null;
@@ -302,8 +303,7 @@ const schema = [contactPageSchema, localBusinessSchema()];
       const json = await res.json();
 
       if (res.ok && json.ok) {
-        const params = new URLSearchParams({ name: data['name'] ?? '', email: data['email'] ?? '' });
-        window.location.href = `/danke?${params.toString()}`;
+        leadSubmitted('kontakt', { name: data['name'], email: data['email'] });
       } else {
         throw new Error(json.error ?? 'Unbekannter Fehler');
       }

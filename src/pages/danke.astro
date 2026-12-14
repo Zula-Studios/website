@@ -72,10 +72,16 @@ const hasBooking = Boolean(SITE.calcom);
       };
     })(window, calOrigin + '/embed/embed.js', 'init');
 
-    const params = new URLSearchParams(window.location.search);
+    // Vorbelegung kommt aus sessionStorage (siehe src/lib/tracking.ts), nicht aus der URL
     const prefill = {};
-    if (params.get('name')) prefill.name = params.get('name');
-    if (params.get('email')) prefill.email = params.get('email');
+    try {
+      const raw = sessionStorage.getItem('zula-prefill');
+      if (raw) {
+        const v = JSON.parse(raw);
+        if (v.name) prefill.name = v.name;
+        if (v.email) prefill.email = v.email;
+      }
+    } catch (e) { /* ignore */ }
 
     Cal('init', 'erstgespraech', { origin: calOrigin });
     Cal.ns['erstgespraech']('inline', {
