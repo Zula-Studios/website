@@ -89,6 +89,19 @@ const hasBooking = Boolean(SITE.calcom);
       config: { layout: 'month_view', ...prefill },
       calLink: calLink,
     });
+    // Gebuchter Termin als Conversion an GTM melden (GA4-Event book_appointment).
+    // bookingSuccessfulV2 ist das aktuelle Event, bookingSuccessful das alte;
+    // der Merker verhindert eine doppelte Zählung.
+    let bookingTracked = false;
+    const onBooked = function () {
+      if (bookingTracked) return;
+      bookingTracked = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'book_appointment', booking_type: 'erstgespraech' });
+    };
+    Cal.ns['erstgespraech']('on', { action: 'bookingSuccessfulV2', callback: onBooked });
+    Cal.ns['erstgespraech']('on', { action: 'bookingSuccessful', callback: onBooked });
+
     Cal.ns['erstgespraech']('ui', {
       hideEventTypeDetails: false,
       layout: 'month_view',
