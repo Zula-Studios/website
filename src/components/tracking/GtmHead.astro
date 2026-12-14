@@ -5,7 +5,8 @@
  *
  * Consent Mode v2: Bis ein Cookie-Banner eine Einwilligung meldet, stehen
  * alle Speicher-Signale auf "denied". GA4 und Google Ads setzen dann keine
- * Cookies. Das Banner (über GTM) ruft später gtag('consent', 'update', …) auf.
+ * Cookies. Wer schon zugestimmt hat (localStorage "zula-consent"), startet
+ * direkt mit "granted". ConsentBanner.astro sendet bei Klick das Update.
  */
 import { GTM_ID } from './gtm';
 ---
@@ -13,11 +14,15 @@ import { GTM_ID } from './gtm';
 <script is:inline define:vars={{ GTM_ID }}>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
+  var consent = 'denied';
+  try {
+    if (localStorage.getItem('zula-consent') === 'accepted') consent = 'granted';
+  } catch (e) {}
   gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
+    ad_storage: consent,
+    ad_user_data: consent,
+    ad_personalization: consent,
+    analytics_storage: consent,
     functionality_storage: 'granted',
     security_storage: 'granted',
     wait_for_update: 500,

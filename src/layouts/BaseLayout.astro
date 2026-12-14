@@ -1,4 +1,5 @@
 ---
+import ConsentBanner from '@/components/ConsentBanner.astro';
 import GtmHead from '../components/tracking/GtmHead.astro';
 import GtmBody from '../components/tracking/GtmBody.astro';
 import SEO from '@/components/SEO.astro';
@@ -383,6 +384,7 @@ const { darkHero = false, ...props } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <ConsentBanner />
 
     <script>
       // ── Scroll Progress ──

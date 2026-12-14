@@ -1,6 +1,6 @@
 ---
 /**
- * DSGVO-Consent-Banner für Tracking (Meta Pixel etc.).
+ * DSGVO-Consent-Banner für Tracking (Google Analytics, Google Ads, Meta Pixel).
  *
  * Verhalten:
  * - Ohne Entscheidung: Banner sichtbar, KEIN Tracking-Script wird geladen.
@@ -8,6 +8,10 @@
  *   `zula:consent` (detail: 'accepted') gefeuert – Tracking-Code kann darauf
  *   lauschen (siehe Pixel-Platzhalter auf der Landingpage).
  * - "Ablehnen": Auswahl wird gespeichert, kein Tracking.
+ * - Google Consent Mode v2: Default "denied" steht in GtmHead.astro. Hier wird
+ *   bei Zustimmung bzw. Widerruf `gtag('consent', 'update', …)` gesendet.
+ * - Jedes Element mit `data-consent-open` öffnet den Banner erneut
+ *   (Link "Cookie-Einstellungen" im Footer), damit man widerrufen kann.
  */
 ---
 
@@ -20,8 +24,9 @@
 >
   <div class="max-w-xl mx-auto bg-[#0C0C0F] text-white rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.35)] border border-white/10 p-5">
     <p class="text-[13px] leading-relaxed text-[#D4D4D9] mb-4">
-      Wir möchten Cookies für anonyme Statistik und Werbemessung (z.&nbsp;B. Meta Pixel) einsetzen –
-      aber nur mit Ihrer Einwilligung. Details in der
+      Wir möchten Cookies für Statistik (Google Analytics) und Werbemessung (Google Ads, Meta Pixel)
+      einsetzen, aber nur mit Ihrer Einwilligung. Sie können Ihre Wahl jederzeit über
+      „Cookie-Einstellungen“ im Footer ändern. Details in der
       <a href="/datenschutz" class="underline underline-offset-2 hover:text-white transition-colors">Datenschutzerklärung</a>.
     </p>
     <div class="flex flex-col sm:flex-row gap-2.5">
@@ -47,9 +52,27 @@
   const KEY = 'zula-consent';
   const banner = document.getElementById('consent-banner');
 
-  function setConsent(value: 'accepted' | 'declined') {
+  type Choice = 'accepted' | 'declined';
+
+  function updateGoogleConsent(value: Choice) {
+    const state = value === 'accepted' ? 'granted' : 'denied';
+    const w = window as unknown as { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    // gtag() muss das arguments-Objekt pushen, kein Array
+    function gtag(..._args: unknown[]) { w.dataLayer!.push(arguments); }
+    gtag('consent', 'update', {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state,
+    });
+    w.dataLayer.push({ event: value === 'accepted' ? 'consent_granted' : 'consent_denied' });
+  }
+
+  function setConsent(value: Choice) {
     try { localStorage.setItem(KEY, value); } catch { /* ignore */ }
     banner?.classList.add('hidden');
+    updateGoogleConsent(value);
     document.dispatchEvent(new CustomEvent('zula:consent', { detail: value }));
   }
 
@@ -57,6 +80,7 @@
   try { stored = localStorage.getItem(KEY); } catch { /* ignore */ }
 
   if (stored === 'accepted') {
+    // Google-Consent wurde in GtmHead bereits auf "granted" gesetzt.
     // Frühere Einwilligung erneut signalisieren, damit Tracking-Code laden kann.
     document.dispatchEvent(new CustomEvent('zula:consent', { detail: 'accepted' }));
   } else if (!stored) {
@@ -65,4 +89,10 @@
 
   document.getElementById('consent-accept')?.addEventListener('click', () => setConsent('accepted'));
   document.getElementById('consent-decline')?.addEventListener('click', () => setConsent('declined'));
+  document.querySelectorAll('[data-consent-open]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      banner?.classList.remove('hidden');
+    }),
+  );
 </script>
